@@ -17,7 +17,7 @@
   .banner { background: #fff4d6; border: 1px solid #e8c96a; padding: 12px 16px; border-radius: 8px; font-size: 15px; margin: 0 0 28px; }
   .banner strong { display: block; margin-bottom: 4px; }
   .askbox { display: flex; gap: 8px; margin: 12px 0; }
-  .askbox input { flex: 1; font-size: 16px; padding: 12px; border: 1px solid #999; border-radius: 8px; min-width: 0; }
+  .askbox input, .askbox textarea { flex: 1; font-size: 16px; padding: 12px; border: 1px solid #999; border-radius: 8px; min-width: 0; font-family: inherit; resize: vertical; }
   .askbox button { font-size: 16px; padding: 12px 20px; background: #1f5fa6; color: #fff; border: 0; border-radius: 8px; cursor: pointer; white-space: nowrap; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
   .chip { font-size: 14px; padding: 8px 12px; border: 1px solid #1f5fa6; color: #1f5fa6; background: #fff; border-radius: 999px; cursor: pointer; text-align: left; line-height: 1.4; }
@@ -25,6 +25,12 @@
   .answer blockquote { margin: 8px 0; padding-left: 12px; border-left: 3px solid #1f5fa6; }
   .cite { font-size: 14px; color: #555; }
   .ans-label { font-size: 13px; text-transform: uppercase; letter-spacing: .5px; color: #666; margin: 12px 0 4px; }
+  .answer ul { list-style-position: outside; padding-left: 20px; }
+  .answer li { text-align: left; }
+  .answer li .open-doc { display: inline; text-align: left; }
+  .contact-cta { margin: 20px 0 8px; padding: 20px; background: #eef4fa; border: 1px solid #c8d9ea; border-radius: 8px; text-align: center; }
+  .contact-cta .cta-button { display: inline-block; font-size: 17px; font-weight: 600; padding: 12px 28px; background: #1f5fa6; color: #fff; border-radius: 8px; text-decoration: none; }
+  .contact-cta p { margin: 12px 0 0; font-size: 15px; color: #333; }
   .doc { border: 1px solid #ddd; border-radius: 8px; margin-bottom: 8px; overflow: hidden; }
   .doc-head { width: 100%; text-align: left; background: #fff; border: 0; padding: 12px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; font-family: inherit; }
   .doc-title { font-weight: 600; font-size: 16px; color: #1a1a1a; }
@@ -42,7 +48,7 @@
 <h2>Try it now — ask the sample library</h2>
 <p>Type a question. The demo searches the sample documents below and answers with citations. If the answer isn't in the sample files, it says so.</p>
 <form id="ask-form" action="#" onsubmit="return false;">
-<div class="askbox"><input id="ask-input" type="text" placeholder="Ask about the sample files&hellip;" autocomplete="off" aria-label="Ask a question"><button type="submit">Ask</button></div>
+<div class="askbox"><textarea id="ask-input" rows="2" placeholder="Ask about the sample files&hellip;" aria-label="Ask a question"></textarea><button type="submit">Ask</button></div>
 </form>
 <div class="chips">
     <button type="button" class="chip" data-q="What did we promise in the settlement clause?">What did we promise in the settlement clause?</button>
@@ -51,6 +57,7 @@
     <button type="button" class="chip" data-q="What are our hourly rates and retainer?">What are our hourly rates and retainer?</button>
 </div>
 <div class="answer" id="answer" aria-live="polite"><p>Ask a question above, or tap an example. Answers come only from the sample documents below — nothing is made up.</p></div>
+<div class="contact-cta"><a class="cta-button" href="mailto:starsxxm@gmail.com">Email us</a><p>Email us to talk about your firm's files — we reply within one business day.</p></div>
 <h2>Sample library — 9 fictional documents</h2>
 <p>Tap any document to read it in full.</p>
 <div id="doc-list"></div>
@@ -59,7 +66,7 @@
 <ul>
   <li><strong>Your files stay yours.</strong> The system runs on one machine inside your office. Files are indexed, never moved, modified, or deleted. Nothing ever leaves the building.</li>
   <li><strong>Every answer is verifiable.</strong> Page-level citations, version recognition, and an audit log your firm owns.</li>
-  <li><strong>One price, not per seat.</strong> A fixed one-time licence per deployment — the whole firm uses it.</li>
+  <li><strong>One price, not per seat.</strong> A fixed one-time licence per deployment — the whole firm uses it. $2,400 one-time per deployment. Flagship ($4,900) is waitlisted.</li>
 </ul>
 <h2>Who it's for</h2>
 <p>Small and mid-sized law firms — 10 to 50 people — whose case files live on their own machines or a local document system, and who want their own documents to answer back.</p>
@@ -69,6 +76,8 @@
 </div>
 <script>
 var DOCS = [{"id": "L1", "title": "Engagement Letter — Meridian Logistics LLC", "type": "Engagement letter", "date": "March 4, 2025", "text": "This engagement letter confirms that Harbor & Lane LLP will represent Meridian Logistics LLC in the matter of the warehouse lease dispute with Northgate Industrial Park, filed in the Superior Court of Cook County, Illinois.\n\nScope. Our representation covers the lease dispute only, including settlement negotiations, motion practice, and trial preparation if settlement is not reached. It does not cover tax advice, employment matters, or any other dispute unless agreed in writing.\n\nVersion. This is version 2 of the engagement letter, signed by Dana Whitfield, Chief Operating Officer of Meridian Logistics LLC, on March 4, 2025. Version 1, dated February 18, 2025, was superseded and is not in effect.\n\nFees. Our hourly rates and the retainer are set out in the separate fee agreement dated March 4, 2025. We will send monthly invoices, payable within 30 days.\n\nCommunications. We will copy the client on all substantive correspondence and will not settle the matter without the client's written approval."}, {"id": "L2", "title": "Settlement Clause Memo — Meridian v. Northgate", "type": "Internal memo", "date": "April 22, 2025", "text": "Re: Settlement clause — Meridian Logistics LLC v. Northgate Industrial Park.\n\nThe settlement clause in the draft agreement promises the following: Northgate will pay Meridian Logistics LLC $180,000 in three installments — $60,000 on signing, $60,000 within 60 days, and $60,000 within 120 days. Late payment accrues interest at 1% per month.\n\nConfidentiality. Both parties agree not to disclose the settlement amount, except to tax advisors, insurers, and as required by law. A breach of confidentiality entitles the other party to seek injunctive relief.\n\nRelease. On final payment, Meridian releases Northgate from all claims arising from the warehouse lease through April 22, 2025. The release does not cover claims arising after that date.\n\nRecommendation. Do not accept the clause as drafted until the payment schedule is secured by a personal guarantee from Northgate's principal. The current draft has no security if Northgate defaults on the second or third installment."}, {"id": "L3", "title": "Mutual Non-Disclosure Agreement (Excerpt)", "type": "Agreement excerpt", "date": "January 15, 2025", "text": "Definition. \"Confidential Information\" means all non-public information disclosed by either party, including pricing, customer lists, product roadmaps, and the terms of this agreement.\n\nObligations. Each party will keep the other's Confidential Information strictly confidential, use it only for the purpose of evaluating a potential business relationship, and protect it with at least the same care it uses for its own confidential information.\n\nTerm. This agreement remains in effect for three years from the date of signing. Confidentiality obligations for trade secrets survive indefinitely.\n\nExclusions. Information is not confidential if it is or becomes public through no fault of the receiving party, was already known to the receiving party, or is independently developed without use of the disclosing party's information."}, {"id": "L4", "title": "Indemnity Cap Memo — Bluecrest Properties", "type": "Internal memo", "date": "May 9, 2025", "text": "Re: Indemnity cap — draft services agreement with Bluecrest Properties.\n\nThe draft caps each party's indemnity obligations at the total fees paid under the agreement in the twelve months before the claim arose. At current billing, that cap is approximately $48,000.\n\nCarve-outs. The cap does not apply to claims arising from willful misconduct, fraud, or a breach of confidentiality. Those claims are uncapped.\n\nOur position. The cap is acceptable for ordinary negligence, but we should resist any attempt to extend it to data-breach claims. A single breach could cost the client far more than $48,000.\n\nSearch note. The words \"indemnity cap\" appear in four documents in the Meridian and Bluecrest matter files, including the draft services agreement itself and the fee agreement."}, {"id": "L5", "title": "Fee Agreement — Meridian Logistics LLC", "type": "Fee agreement", "date": "March 4, 2025", "text": "Hourly rates. Partners bill at $425 per hour. Senior associates bill at $310 per hour. Associates bill at $225 per hour. Paralegals bill at $125 per hour.\n\nRetainer. The client will pay a retainer of $15,000 on signing. We will draw against the retainer monthly and will ask the client to replenish it when the balance falls below $5,000.\n\nExpenses. Filing fees, courier charges, and expert costs are billed at cost. Travel outside the Chicago area requires prior approval.\n\nBilling. Invoices are sent monthly and are due within 30 days. Unpaid balances over 60 days accrue interest at 0.75% per month."}, {"id": "L6", "title": "Client Intake Note — Meridian Logistics LLC", "type": "Intake note", "date": "February 10, 2025", "text": "New matter intake — Meridian Logistics LLC. Referred by Dana Whitfield, COO. Matter: warehouse lease dispute with Northgate Industrial Park.\n\nConflict check. Completed February 10, 2025. No conflicts found. Northgate Industrial Park is not a current or former client of the firm.\n\nUrgency. The landlord has given notice of termination effective March 31, 2025. We need to file a response before March 20, 2025.\n\nDocuments received. Lease agreement dated June 1, 2021; three rent demand letters; email chain with the property manager from January 2025."}, {"id": "L7", "title": "Discovery Checklist — Meridian v. Northgate", "type": "Checklist", "date": "June 2, 2025", "text": "Discovery checklist — Meridian Logistics LLC v. Northgate Industrial Park.\n\nRequests to produce. (1) The full lease file, including all amendments. (2) All rent payment records from 2021 to 2025. (3) All maintenance logs for the warehouse roof.\n\nDeadlines. Document production is due July 15, 2025. Interrogatory responses are due July 22, 2025. Depositions begin August 4, 2025.\n\nHolds. The client has been instructed to preserve all emails, messages, and records relating to the lease. Do not delete anything until the matter is closed."}, {"id": "L8", "title": "Demand Letter Draft — Northgate Industrial Park", "type": "Draft letter", "date": "February 24, 2025", "text": "Draft demand letter to Northgate Industrial Park, on behalf of Meridian Logistics LLC.\n\nOur client demands payment of $96,400 in unpaid rent credits and reimbursement of $22,150 in roof repair costs that were the landlord's responsibility under Section 8.2 of the lease.\n\nPayment is due within 30 days of receipt of this letter. If payment is not received, our client will file suit and seek the full amount plus interest, costs, and attorney's fees.\n\nThis draft has not been sent. It is awaiting partner review."}, {"id": "L9", "title": "Case Status Memo — Meridian v. Northgate", "type": "Status memo", "date": "August 18, 2025", "text": "Re: Case status — Meridian Logistics LLC v. Northgate Industrial Park.\n\nSettlement negotiations are ongoing. Northgate has offered $140,000; our client will accept $165,000. The gap is $25,000.\n\nHearing. A status hearing is set for September 9, 2025, at 10:00 a.m. in Courtroom 4B. Attendance is required.\n\nNext steps. Prepare the settlement term sheet by August 25, 2025. If no agreement is reached by September 1, begin trial preparation."}];
+var DEDUPE_OPEN_DOC = false;
+var DEMOTE_FIRST_PARA = false;
 
 var STOPWORDS = {};
 "a an the and or of to in on for with by at from as is are was were be been it its this that these those we our you your they he she his her not no do does did can could will would should what which who whom when where how much many i me my".split(" ").forEach(function(w){ STOPWORDS[w]=1; });
@@ -143,7 +152,19 @@ function searchKB(q){
   // from the most relevant document, not a pointer from another one).
   var topDoc=scored[0].doc;
   var paras=topDoc.text.split("\n").map(function(p,i){ return {doc:topDoc, text:p.trim(), score:paraScore(p.trim(),qterms), idx:i}; }).filter(function(p){ return p.text; });
+  // Medical only: the first paragraph of each document is a header line
+  // (title + author/patient), not an answer. Demote it, and never let it
+  // lead the answer: if it still wins, lead with the best substantive
+  // paragraph and keep the header as the second passage. The title still
+  // shows as the citation.
+  if(typeof DEMOTE_FIRST_PARA!=="undefined" && DEMOTE_FIRST_PARA){
+    paras.forEach(function(p){ if(p.idx===0) p.score*=0.25; });
+  }
   paras.sort(function(a,b){ return (b.score-a.score) || (a.idx-b.idx); });
+  if(typeof DEMOTE_FIRST_PARA!=="undefined" && DEMOTE_FIRST_PARA && paras.length>1 && paras[0].idx===0){
+    var h0=paras.shift();
+    paras.splice(1,0,h0);
+  }
   var top=paras.slice(0,2);
   var others=scored.slice(1,5).map(function(x){ return x.doc; });
   return {found:true, query:q, passages:top, others:others};
@@ -164,9 +185,13 @@ function renderAnswer(res){
     return;
   }
   var qterms=queryTerms(res.query);
+  var dedupe=(typeof DEDUPE_OPEN_DOC!=="undefined") && DEDUPE_OPEN_DOC;
+  var seenDocs={};
   var h='<p class="ans-label">Answer — from the sample library only</p>';
   res.passages.forEach(function(p){
-    h+='<blockquote>'+highlight(p.text,qterms)+'</blockquote><p class="cite">Source: '+esc(p.doc.title)+' — '+esc(p.doc.type)+', '+esc(p.doc.date)+' &nbsp;<button class="open-doc" data-doc="'+p.doc.id+'">Open document</button></p>';
+    var showBtn=!dedupe || !seenDocs[p.doc.id];
+    seenDocs[p.doc.id]=1;
+    h+='<blockquote>'+highlight(p.text,qterms)+'</blockquote><p class="cite">Source: '+esc(p.doc.title)+' — '+esc(p.doc.type)+', '+esc(p.doc.date)+(showBtn?' &nbsp;<button class="open-doc" data-doc="'+p.doc.id+'">Open document</button>':'')+'</p>';
   });
   if(res.others.length){
     h+='<p class="ans-label">Also relevant</p><ul>';
