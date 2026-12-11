@@ -158,6 +158,8 @@ var DEMOTE_FIRST_PARA = false;
 var TOUR_STEPS = [{"target": "ask-form", "title": "Ask a question", "text": "Type a question about your firm's client files. The demo answers with the exact passage it came from — nothing made up. Try: “What did the auditor flag in last year's review?”"}, {"target": "library", "title": "Browse the sample library", "text": "These are sample client files — engagement letters, audit memos, fee agreements, checklists. Starter data so you can try the demo right away."}, {"target": "filter-chips", "title": "Filter by type", "text": "Show only the kind of file you need — engagement letters, memos, checklists or notes."}, {"target": "uploader", "title": "Your own files", "text": "Drop in one of your own client files and ask it, right here in your browser. Nothing is uploaded — your files stay on your machine."}, {"target": "contact-cta", "title": "Email us", "text": "Like what you see? Tell us what you need — we reply within one business day. The product we deliver runs on your own machine, on all your files, with a local AI model — everything you see here, plus more. Need something specific? We build it to your requirements."}];
 var SPOTLIGHTS = [{"key": "numbers", "title": "Numbers at a glance", "desc": "Every dollar figure in the sample files, with the sentence it came from.", "demo": false}, {"key": "audit", "title": "Audit flags", "desc": "What the auditor found, from the audit memo — in one list.", "demo": false}];
 var EXAMPLE_Q = "What did the auditor flag in last year's review?";
+var PAGE_SLUG = "finance";
+
 
 var STOPWORDS = {};
 "a an the and or of to in on for with by at from as is are was were be been it its this that these those we our you your they he she his her not no do does did can could will would should what which who whom when where how much many i me my".split(" ").forEach(function(w){ STOPWORDS[w]=1; });
@@ -271,7 +273,8 @@ function renderAnswer(res){
   var qterms=queryTerms(res.query);
   var dedupe=(typeof DEDUPE_OPEN_DOC!=="undefined") && DEDUPE_OPEN_DOC;
   var seenDocs={};
-  var h='<p class="ans-label">Answer — from the sample library only</p>';
+  var fromUser=res.passages.length && res.passages[0].doc && res.passages[0].doc.user;
+  var h='<p class="ans-label">Answer — from '+(fromUser?'your file (this browser only)':'the sample library only')+'</p>';
   res.passages.forEach(function(p){
     var showBtn=!dedupe || !seenDocs[p.doc.id];
     seenDocs[p.doc.id]=1;
@@ -347,6 +350,9 @@ function removeUserDocs(){
   userDocs=[];
   if(currentFilter==="Your file") currentFilter="All";
   rebuildIndex(); renderFilterChips(); renderLibrary(); updateRemoveButton(); refreshSpotlights();
+  // The shown answer may cite a file that no longer exists: clear it rather
+  // than leave a stale citation on screen (2026-12-11).
+  var box=document.getElementById("answer"); if(box) box.innerHTML="";
 }
 function handleFiles(fileList){
   var files=Array.prototype.slice.call(fileList||[]);
@@ -533,11 +539,16 @@ function refreshSpotlights(){
 
 // --- guided tour (first visit only; localStorage remembers) ---
 var tourIndex=-1, tourPrev=null;
+// The seen flag is keyed per page (2026-12-11: one site-wide key meant the
+// tour auto-started only on the first vertical a visitor opened; medical
+// and finance never auto-started after law). PAGE_SLUG is defined before
+// this engine runs, so it is available here.
+function tourKey(){ return "havenkeep-tour-seen-" + (typeof PAGE_SLUG!=="undefined" ? PAGE_SLUG : "page"); }
 function tourSeen(){
-  try{ return typeof localStorage!=="undefined" && localStorage.getItem("havenkeep-tour-seen")==="1"; }catch(e){ return true; }
+  try{ return typeof localStorage!=="undefined" && localStorage.getItem(tourKey())==="1"; }catch(e){ return true; }
 }
 function markTourSeen(){
-  try{ if(typeof localStorage!=="undefined") localStorage.setItem("havenkeep-tour-seen","1"); }catch(e){}
+  try{ if(typeof localStorage!=="undefined") localStorage.setItem(tourKey(),"1"); }catch(e){}
 }
 function setHighlight(el,on){
   if(!el || !el.style) return;
@@ -639,6 +650,7 @@ if(typeof document!=="undefined" && document.getElementById("ask-form")){
   var ta=document.getElementById("tour-again"); if(ta) ta.addEventListener("click",function(){ startTour(); });
   maybeStartTour();
 }
+
 
 </script>
 </body>
