@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Havenkeep for ClearBooks CPA — Ask your own public pages a question</title>
+<meta name="description" content="A working demo built from ClearBooks CPA's own public website: ask your service pages, pricing and tax deadlines a question and get an answer with citations. Havenkeep runs entirely on a firm's own hardware. The software sends nothing out.">
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1a1a1a; max-width: 640px; margin: 0 auto; padding: 64px 24px; line-height: 1.65; }
+  h1 { font-size: 32px; margin: 0 0 8px; letter-spacing: -0.5px; }
+  .tagline { font-size: 19px; color: #444; margin: 0 0 32px; }
+  h2 { font-size: 18px; margin: 32px 0 8px; }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 8px; }
+  .contact { margin-top: 40px; padding-top: 24px; border-top: 1px solid #ddd; color: #555; font-size: 15px; }
+  a { color: #1f5fa6; }
+  .banner { background: #fff4d6; border: 1px solid #e8c96a; padding: 12px 16px; border-radius: 8px; font-size: 15px; margin: 0 0 28px; }
+  .banner strong { display: block; margin-bottom: 4px; }
+  .askbox { display: flex; gap: 8px; margin: 12px 0; }
+  .askbox input, .askbox textarea { flex: 1; font-size: 16px; padding: 12px; border: 1px solid #999; border-radius: 8px; min-width: 0; font-family: inherit; resize: vertical; }
+  .askbox button { font-size: 16px; padding: 12px 20px; background: #1f5fa6; color: #fff; border: 0; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+  .chip { font-size: 14px; padding: 8px 12px; border: 1px solid #1f5fa6; color: #1f5fa6; background: #fff; border-radius: 999px; cursor: pointer; text-align: left; line-height: 1.4; }
+  .answer { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin: 16px 0 8px; background: #fafafa; }
+  .answer blockquote { margin: 8px 0; padding-left: 12px; border-left: 3px solid #1f5fa6; }
+  .cite { font-size: 14px; color: #555; }
+  .ans-label { font-size: 13px; text-transform: uppercase; letter-spacing: .5px; color: #666; margin: 12px 0 4px; }
+  .answer ul { list-style-position: outside; padding-left: 20px; }
+  .answer li { text-align: left; }
+  .answer li .open-doc { display: inline; text-align: left; }
+  .contact-cta { margin: 20px 0 8px; padding: 20px; background: #eef4fa; border: 1px solid #c8d9ea; border-radius: 8px; text-align: center; }
+  .contact-cta .cta-button { display: inline-block; font-size: 17px; font-weight: 600; padding: 12px 28px; background: #1f5fa6; color: #fff; border-radius: 8px; text-decoration: none; }
+  .contact-cta p { margin: 12px 0 0; font-size: 15px; color: #333; }
+  .doc { border: 1px solid #ddd; border-radius: 8px; margin-bottom: 8px; overflow: hidden; }
+  .doc-head { width: 100%; text-align: left; background: #fff; border: 0; padding: 12px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; font-family: inherit; }
+  .doc-title { font-weight: 600; font-size: 16px; color: #1a1a1a; }
+  .doc-meta { font-size: 13px; color: #666; }
+  .doc-body { padding: 0 14px 14px; border-top: 1px solid #eee; font-size: 15px; }
+  mark { background: #ffe58a; }
+  .open-doc { background: none; border: 0; color: #1f5fa6; cursor: pointer; text-decoration: underline; font-size: 14px; padding: 0; font-family: inherit; }
+  @media (max-width: 560px) { body { padding: 32px 16px; } h1 { font-size: 26px; } .askbox { flex-direction: column; } .askbox button { width: 100%; } .features { grid-template-columns: 1fr; } .compare { flex-direction: column; } }
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0 8px; }
+  .feature-card { text-align: left; background: #fff; border: 1px solid #c8d9ea; border-radius: 10px; padding: 14px; cursor: pointer; font-family: inherit; display: flex; flex-direction: column; gap: 4px; }
+  .feature-card strong { font-size: 16px; color: #1f5fa6; }
+  .feature-card span { font-size: 14px; color: #444; line-height: 1.45; }
+  .feature-card:hover { border-color: #1f5fa6; background: #f4f8fc; }
+  .filter-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+  .filter-chip { font-size: 14px; padding: 6px 12px; border: 1px solid #999; background: #fff; border-radius: 999px; cursor: pointer; font-family: inherit; }
+  .filter-chip[aria-pressed="true"] { background: #1f5fa6; color: #fff; border-color: #1f5fa6; }
+  .lib-note { font-size: 14px; color: #555; }
+  .uploader { border: 2px solid #1f5fa6; background: #eef4fa; border-radius: 10px; padding: 20px; margin: 24px 0 8px; }
+  .uploader h2 { margin-top: 0; }
+  .upload-note { font-size: 14px; color: #555; }
+  .upload-area { display: block; border: 1px solid #1f5fa6; color: #1f5fa6; background: #fff; border-radius: 8px; padding: 14px; text-align: center; cursor: pointer; font-weight: 600; }
+  .upload-hint { display: block; font-weight: 400; font-size: 13px; color: #666; margin-top: 4px; }
+  .user-badge { font-size: 12px; font-weight: 600; color: #7a5b00; background: #fff4d6; border: 1px solid #e8c96a; border-radius: 999px; padding: 1px 8px; margin-left: 6px; white-space: nowrap; }
+  #remove-files { margin-top: 8px; background: #fff; border: 1px solid #999; border-radius: 8px; padding: 8px 14px; cursor: pointer; font-size: 14px; font-family: inherit; }
+  #upload-status { font-size: 15px; }
+  .demo-note { background: #f4f8fc; border: 1px solid #c8d9ea; border-radius: 8px; padding: 14px 16px; margin: 20px 0 8px; font-size: 15px; }
+  .tour-again { background: none; border: 1px solid #1f5fa6; color: #1f5fa6; border-radius: 999px; padding: 8px 16px; cursor: pointer; font-size: 14px; font-family: inherit; }
+  .spotlight { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+  .spotlight h3 { margin: 0 0 6px; font-size: 17px; }
+  .spotlight p { margin: 6px 0; }
+  .demo-tag { display: inline-block; font-size: 13px; font-weight: 600; color: #7a5b00; background: #fff4d6; border: 1px solid #e8c96a; border-radius: 999px; padding: 2px 10px; }
+  .spot-toggle { background: #1f5fa6; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; cursor: pointer; font-size: 15px; font-family: inherit; margin-top: 8px; }
+  .spot-body { margin-top: 12px; border-top: 1px solid #eee; padding-top: 12px; }
+  .spot-body ul { padding-left: 20px; }
+  .spot-body li { margin-bottom: 8px; }
+  .compare { display: flex; gap: 12px; }
+  .compare-col { flex: 1; border: 1px solid #ddd; border-radius: 8px; padding: 12px; min-width: 0; }
+  .compare-col h4 { margin: 0 0 8px; font-size: 15px; }
+  .compare-col p { font-size: 14px; }
+  #tour-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 50; }
+  #tour-card { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); width: min(560px, calc(100% - 32px)); background: #fff; border-radius: 12px; padding: 20px; z-index: 70; box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+  #tour-card h3 { margin: 0 0 6px; font-size: 18px; }
+  #tour-count { font-size: 13px; color: #666; margin: 0 0 4px; }
+  .tour-buttons { display: flex; gap: 8px; margin-top: 14px; }
+  .tour-buttons button { font-size: 15px; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-family: inherit; }
+  #tour-next { background: #1f5fa6; color: #fff; border: 0; }
+  #tour-back { background: #fff; border: 1px solid #999; }
+  #tour-skip { background: none; border: 0; color: #1f5fa6; text-decoration: underline; }
+  .price-block { background: #f4f8fc; border: 1px solid #c8d9ea; border-radius: 8px; padding: 16px 18px; margin: 20px 0 8px; }
+  .price-block h2 { margin-top: 0; }
+  .checked-block { background: #f4f8fc; border: 1px solid #c8d9ea; border-radius: 8px; padding: 12px 16px; margin: 16px 0 8px; font-size: 15px; }
+  .faq p { margin: 10px 0; }
+  .upload-warn { background: #fff4d6; border: 1px solid #e8c96a; border-radius: 8px; padding: 10px 12px; font-size: 15px; }
+  .copy-btn { background: #fff; border: 1px solid #1f5fa6; color: #1f5fa6; border-radius: 999px; padding: 4px 12px; cursor: pointer; font-size: 14px; font-family: inherit; margin-left: 6px; }
+  .cross-nav { font-size: 14px; color: #555; }
+  .privacy-line { font-size: 14px; color: #555; }
+</style>
+</head>
+<body>
+<h1>Havenkeep</h1>
+<p class="tagline">A document Q&amp;A system that runs on your firm's own machine.</p>
+<div class="banner"><strong>Online demo — built from your public website</strong>The library below is taken from ClearBooks CPA's own public website (clearbookscpa.com) — service pages, pricing, tax deadlines and articles, captured December 2026. This is a simplified preview: the browser demo searches by keywords over those pages and any text file you drop in. The real Havenkeep indexes your firm's own files, on your firm's own machine — nothing here is your private data, and nothing you type leaves this page.</div>
+<h2>What Havenkeep is</h2>
+<p>We built this demo from your firm's own public website, so you can see what Havenkeep does with your own words. Ask a question about your services, pricing or tax deadlines — every answer carries its source. In the real product, it answers the same way about your client files, on your own machine. If the answer isn't in the pages, it says so.</p>
+<ul>
+  <li><strong>Your files stay yours.</strong> The system runs on one machine inside your office. Files are indexed, never moved, modified, or deleted. The software sends nothing out. Your own firewall enforces it, and you can verify that in your own logs.</li>
+  <li><strong>Every answer is verifiable.</strong> Every answer links to the passage it came from (page or clause). An audit log your firm owns.</li>
+</ul>
+<div class="checked-block"><p><strong>Checked, not claimed.</strong> Lab checks on the real product (November 2026): 142/142 matter-permission checks passed; 61/61 permission tests passed; the same question asked twice gets a byte-identical answer; a question with no answer in the files gets the same refusal sentence every time.</p></div>
+<h2>Who it's for</h2>
+<p>ClearBooks CPA — an Irvine-based CPA firm for small and medium-sized businesses, serving founders, creators and growing companies across California and nationwide. This demo uses only what your firm already publishes on its website.</p>
+
+<div class="price-block" id="price"><h2>Price &amp; status</h2><p><strong>$2,400 one-time per deployment.</strong> Flagship ($4,900) is waitlisted.</p><p>One-time licence, per deployment. Runs on a standard office server (hardware not included — we'll give you the spec; your IT provider installs it). Optional support &amp; update plan $480/yr after year 1. Light uses a smaller 8B local model: answers are more concise and less polished than the Flagship edition, but finding and citing the passage works the same.</p><p>Light is built and tested in our lab. We're now inviting a small number of pilot firms, usually through their IT provider. Interested? Email us.</p></div>
+<h2>Try a simplified preview — ask your public pages</h2>
+<p>Type a question. This is a simplified preview of the real product: the demo searches by keywords over your public pages below — and any files you upload — and answers with citations. If the answer isn't in the pages, it says so.</p>
+<form id="ask-form" action="#" onsubmit="return false;">
+<div class="askbox"><textarea id="ask-input" rows="2" placeholder="Ask about your public pages&hellip;" aria-label="Ask a question"></textarea><button type="submit">Ask</button></div>
+</form>
+<div class="chips">
+    <button type="button" class="chip" data-q="What are the monthly pricing plans?">What are the monthly pricing plans?</button>
+    <button type="button" class="chip" data-q="When are S-Corp and Partnership returns due?">When are S-Corp and Partnership returns due?</button>
+    <button type="button" class="chip" data-q="How long does catch-up bookkeeping take?">How long does catch-up bookkeeping take?</button>
+    <button type="button" class="chip" data-q="What is the Augusta Rule?">What is the Augusta Rule?</button>
+</div>
+<div class="answer" id="answer" aria-live="polite"><p>Ask a question above, or tap an example. Answers are taken from the passages shown. If we can't find support, we say so — and you can check every answer against its source.</p></div>
+<div class="uploader" id="uploader">
+<h2>Try it with your own file</h2>
+<p>Upload a plain-text file (.txt, .md or .csv — up to 5 files, 1 MB each) and ask the demo about it. This page is a working browser demo: it searches by keywords over your public pages plus your files. <strong>Your files stay in your browser — nothing is uploaded.</strong></p>
+<p class="upload-note">Text files for this demo — PDFs and other formats are not supported here.</p>
+<p class="upload-warn"><strong>Please don't upload confidential client files to a demo page. Use test or non-sensitive text.</strong></p>
+<p class="upload-note">PDF and Word files are supported in the real product; this demo takes plain text only.</p>
+<p class="upload-note">This page makes no network requests with your text — check your browser's network tab.</p>
+<label class="upload-area" for="file-input">Choose text files to add<span class="upload-hint">.txt, .md, .csv · max 5 files · 1 MB each</span></label>
+<input type="file" id="file-input" accept=".txt,.md,.csv" multiple hidden>
+<p id="upload-status" aria-live="polite"></p>
+<button type="button" id="remove-files" hidden>Remove my files</button>
+</div>
+<h2>Features — try them</h2>
+<p>Everything below runs on this page. Tap a card to try it.</p>
+<div class="features">
+  <button type="button" class="feature-card" data-feature="ask"><strong>Ask your files</strong><span>e.g. “What are the monthly pricing plans?” — answered with the passage it came from.</span></button>
+  <button type="button" class="feature-card" data-feature="browse"><strong>Browse the library</strong><span>Read the excerpts from your public pages — services, pricing, tax deadlines and articles.</span></button>
+  <button type="button" class="feature-card" data-feature="filter"><strong>Filter by category</strong><span>Show only service pages, articles, pricing or about pages.</span></button>
+  <button type="button" class="feature-card" data-feature="upload"><strong>Upload your own files</strong><span>Add your own client files (.txt, .md, .csv) and ask about them — in this browser only.</span></button>
+</div>
+<p><button type="button" class="tour-again" id="tour-again">Take the tour again</button></p>
+<div class="contact-cta" id="contact-cta"><a class="cta-button" href="mailto:starsxxm@gmail.com?subject=Havenkeep%20%E2%80%94%20ClearBooks%20CPA%20question&body=How%20our%20firm%20finds%20files%20today%3A%20">Get the recorded demo of the real product (2:22) — reply with one line about how your firm finds files today</a><p>Or write to us directly: <a href="mailto:starsxxm@gmail.com?subject=Havenkeep%20%E2%80%94%20ClearBooks%20CPA%20question&body=How%20our%20firm%20finds%20files%20today%3A%20">starsxxm@gmail.com</a> <button type="button" class="copy-btn" id="copy-email">Copy</button> <span id="copy-status" aria-live="polite"></span></p><p>We reply by the next US business day.</p><p>Are you the firm's IT provider? Email us — we have a partner program.</p></div>
+<div class="demo-note"><p><strong>About this page.</strong> The browser demo is a simplified preview. The Light edition delivers cited Q&amp;A, per-person permissions and an audit log. The tools in the 'Previews' section are in development. Missing something? Tell us — what firms ask for shapes what we build next.</p></div>
+<h2>Questions accounting firms ask</h2>
+<div class="faq">
+<p><strong>Where does our data live, and who installs it?</strong><br>On one machine in your office, installed by your IT provider.</p>
+<p><strong>Can it handle scanned documents?</strong><br>Not yet — OCR is in development. Scanned pages are rejected and listed in the import report, not silently skipped.</p>
+<p><strong>Does it read our email?</strong><br>No. It only handles the files you point it at — that boundary is deliberate.</p>
+<p><strong>What if Havenkeep disappears?</strong><br>There is no remote kill switch. Your data stays in open formats, the index can be rebuilt, and updates are offline signed packages — the product keeps running.</p>
+<p><strong>Why are the answers short?</strong><br>Light uses a smaller local model. Answers are more concise than the Flagship edition, but finding and citing the passage works the same.</p>
+</div>
+<h2>Who's behind this</h2><p>Havenkeep is built by Clark Mason, an independent developer based in Beijing. I write by email with translation tools, so replies are written, not by phone.</p><p>Vendor due-diligence sheet available on request — email us for a copy.</p>
+<h2 id="library">Your public pages — <span id="lib-count">8</span> documents</h2>
+<p>Built from clearbookscpa.com — service pages, pricing, tax deadlines and articles. Tap any document to read the excerpt. The full pages are on your website.</p>
+<p id="lib-note" class="lib-note"></p>
+<div class="filter-chips" id="filter-chips" role="group" aria-label="Filter by document type"></div>
+<div id="doc-list"></div>
+<h2>Preview — what we're exploring for the Flagship edition (in development)</h2>
+<p>In development for the Flagship edition — try them here on your public pages.</p>
+<div class="spotlight"><h3>Numbers at a glance</h3><p>Every dollar figure in your public pages, with the sentence it came from.</p><button type="button" class="spot-toggle" data-spotlight="numbers">Show</button><div class="spot-body" id="spot-numbers" hidden></div></div>
+<div class="spotlight"><h3>Deadlines &amp; dates</h3><p>Every date mentioned in your public pages — in one list, with the passage it came from.</p><button type="button" class="spot-toggle" data-spotlight="dates">Show</button><div class="spot-body" id="spot-dates" hidden></div></div>
+<div class="contact">
+<p>Email us — we reply by the next US business day.</p>
+<p>Contact: <a href="mailto:starsxxm@gmail.com">starsxxm@gmail.com</a></p>
+<p class="cross-nav">Also for: <a href="/law/">Law firms</a> · <a href="/medical/">Medical practices</a> · <a href="/finance/">Accounting &amp; advisory firms</a></p>
+<p class="privacy-line">This page sets no cookies and runs no analytics.</p>
+</div>
+<!-- Tour markup MUST precede the script below: the script binds the tour
+buttons (Back/Next/Skip) at parse time, so they must already exist. When
+this block sat after </script> (2026-12-11), getElementById returned null,
+no listeners were attached, and first-time visitors were trapped on step 1. -->
+<div id="tour-overlay" hidden>
+<div id="tour-card" role="dialog" aria-label="Guided tour">
+<p id="tour-count"></p>
+<h3 id="tour-title"></h3>
+<p id="tour-text"></p>
+<div class="tour-buttons"><button type="button" id="tour-back">Back</button><button type="button" id="tour-next">Next</button><button type="button" id="tour-skip">Skip tour</button></div>
+</div>
+</div>
+<script>
+var DOCS = [{"id": "CB1", "title": "Pricing — Simple Monthly Plans", "type": "Pricing page", "date": "clearbookscpa.com", "text": "Accounting plan pricing: simple monthly plans for small and medium-sized businesses. One flat fee. No hourly billing. Solopreneur $375/mo, Growing business $800/mo, and CFO / Staff Alternative $1,500+/mo.\n\nSolopreneur — $375/mo. For freelancers and single-owner LLCs or S-corps. Bookkeeping up to 50 transactions a month. Business income tax return. One tax planning meeting a year. Audit protection. Quarterly financial reports. One additional virtual consultation a year. Annual 1099s prepared (up to 10). 24/7 cloud access to returns and documents.\n\nGrowing business — $800/mo. For partnerships and corporations with a team. Bookkeeping up to 500 transactions a month. Business income tax return. Tax planning meetings twice a year. Monthly financial reports. Health insurance and retirement planning. Contractor payments tracked, annual 1099s (up to 10). IRS notice response. Electronic bill pay. Quarterly virtual consultations. Prioritized communication and monthly newsletter.\n\nCFO / Staff Alternative — $1,500+/mo. For companies that would otherwise hire an accountant or controller. Full-service bookkeeping. Business income tax return. Tax planning meetings every two weeks. Monthly financial reporting with KPIs. Cash flow forecasting, budgets and investor-ready reporting. Foreign-owned entities, both partnerships and corporations. Accounts receivable and payable management. HR assistance, including PEO management. IRS notice response, electronic bill pay and additional virtual consultations. Prioritized communication, monthly newsletter and software fees included.\n\nIs there a flat rate for bookkeeping and taxes? Yes. Every plan is a flat monthly fee that covers your core services, with no hourly charges and no end-of-year bill shock."}, {"id": "CB2", "title": "Tax Planning & Strategy", "type": "Service page", "date": "clearbookscpa.com", "text": "Smart founders don't wait until tax season. We help you plan ahead — lowering what you owe, keeping you compliant, and making sure your next move is built on real numbers, not guesswork.\n\nWe help founders and operators avoid last-minute scrambling and make smarter decisions throughout the year — not just in Q1.\n\nProactive guidance: we flag tax opportunities and risks before they impact your numbers. Tailored strategy: we plan around your business model, income patterns, and long-term goals. Support when you need it: you don't just hear from us in April — we're in your corner all year.\n\nIs tax planning different from tax prep? Yes. Tax prep files last year's data. Tax planning helps reduce your liability before it's due — by timing income, optimizing expenses, and structuring deals strategically.\n\nWhat's the most common mistake growing businesses make? Waiting until tax season to think about taxes. By then, the best opportunities for savings are usually off the table.\n\nWhat a planning meeting covers: entity review — whether your LLC, S-corp or C-corp still fits. Owner salary — a reasonable salary and how to split pay and distributions. Estimated payments — what to pay the IRS and California, and when. Credits — R&D, hiring and other credits you may qualify for. Retirement contributions — plans that lower tax for you and your team. Year-end moves — timing income, expenses and equipment before December 31.\n\nIf you have received a notice from the IRS or the California Franchise Tax Board, have unfiled returns, or owe a balance you can't pay in full, we can help. As CPAs, we can represent your business before the IRS. We review the notice, gather the records, respond on your behalf and work toward a resolution, such as an installment agreement or penalty relief where it applies."}, {"id": "CB3", "title": "Catch-Up Bookkeeping and QuickBooks Cleanup", "type": "Service page", "date": "clearbookscpa.com", "text": "Whether you're missing months or years of records, we specialize in accurate, CPA-reviewed catch-up bookkeeping for small businesses, creators, and startup founders across California.\n\nWe clean up what's missing without judgment or delay. Whether you're months or years behind, we specialize in untangling messy records and rebuilding clean financials from the ground up. We'll track down old statements, categorize transactions, reconcile accounts, and prepare accurate reports you can actually use — for taxes, lending, or just peace of mind.\n\nHow far back can you go with catch-up bookkeeping? We routinely work with clients needing one to three years of cleanup — and can go further if needed.\n\nHow long does catch-up bookkeeping take? It depends on how many months or years are missing and how clean your source documents are. Most clients are caught up in 2–6 weeks.\n\nCan you file back-year returns too? Yes. Once the books are rebuilt, we prepare and file any overdue returns.\n\nHow catch-up works: read-only access — we get read-only bank and card access. Rebuild — we rebuild and reconcile each month. Review — we review the results with you. File — we file what's overdue."}, {"id": "CB4", "title": "Year-Round Tax Compliance Package", "type": "Service page", "date": "clearbookscpa.com", "text": "Year-round compliance solutions for growing California businesses. Running a business in California means staying on top of complex tax laws, financial reporting, and compliance requirements. Our year-round compliance service combines monthly bookkeeping, tax strategy, and outsourced CFO support — so you stay financially organized, legally compliant, and ready for what's next.\n\nThis service is built for small businesses and startups that need consistent financial oversight, not just seasonal support. With proactive guidance and CPA-level visibility, you'll spend less time worrying about the numbers and more time building.\n\nWhat's included in year-round compliance? Our service includes monthly bookkeeping, tax planning and filing, and outsourced CFO support — providing a full-service financial system that works throughout the year.\n\nWhat you get — all in one place: centralized document access through your client portal. Integrated tax and accounting workflows. Quarterly check-ins to align financials with business goals. Real-time communication and response times from your CPA team.\n\nWill I still need another CPA or tax team? No. This is a complete accounting solution — bookkeeping, tax prep, planning, and strategic support all handled by our team in-house."}, {"id": "CB5", "title": "2027 Tax Deadlines for Small Businesses", "type": "Article", "date": "2027 Tax Deadlines", "text": "Stay ahead of key tax deadlines.\n\nJanuary 31, 2027 — 1099-NEC and W-2 forms due to recipients. Form 940 (Federal Unemployment) due. 1099 filings due to IRS (if paper filing).\n\nMarch 15, 2027 — S-Corp and Partnership returns due (Forms 1120-S, 1065). Deadline to file S-Corp election (Form 2553) for new entities. Last day to request an extension for S-Corp and Partnership returns (Form 7004).\n\nApril 15, 2027 — Individual tax returns due (Form 1040). C-Corp returns due (Form 1120). Q1 estimated tax payments due. Extension deadline for individuals and C-Corps.\n\nJune 17, 2027 — Q2 estimated tax payments due.\n\nSeptember 16, 2027 — Extended S-Corp and Partnership returns due. Q3 estimated tax payments due.\n\nDecember 31, 2027 — Deadline for tax-saving moves (retirement contributions, purchases, etc.). Final payroll processing for calendar-year businesses."}, {"id": "CB6", "title": "5 Year-End Tax Strategies for Business Owners", "type": "Article", "date": "clearbookscpa.com", "text": "Businesses have various opportunities to optimize their tax returns and reduce their overall tax liability through strategic planning and informed decision-making. Here are some essential strategies to help businesses enhance their tax efficiency.\n\nImplement an Accountable Plan: establishing an accountable plan allows businesses to reimburse employees for business-related expenses on a tax-free basis. This not only helps reduce taxable income but also maintains necessary deductions. An accountable plan requires employees to substantiate expenses with receipts and return any excess reimbursements.\n\nCapitalize Assets Over Useful Lives: with potential tax rate increases on the horizon, deferring expenses by capitalizing assets over their useful lives can provide maximum tax benefit per dollar spent. This strategy involves spreading the cost of an asset over its useful life, rather than expensing it all at once.\n\nUtilize Fringe Benefits: businesses can take advantage of non-taxable fringe benefits to reduce overall tax liability. Fringe benefits such as health insurance, life insurance, transportation benefits, and employee discounts can be deducted by the business while being excluded from employees' taxable income.\n\nClaim the Employee Retention Credit: the Employee Retention Credit (ERC) is a valuable tax relief measure for businesses affected by the COVID-19 pandemic. Businesses can claim the ERC retroactively for wages paid between March 12, 2020, and September 30, 2021.\n\nLeverage the Augusta Rule, R&D Credit, and Tax Strategies: the Augusta Rule allows homeowners to rent their home to their business for up to 14 days per year without recognizing rental income. The R&D Credit incentivizes innovation by providing tax credits for qualified research expenses."}, {"id": "CB7", "title": "How to Make a Federal Tax Payment to the IRS (Business)", "type": "Article", "date": "clearbookscpa.com", "text": "How to make a federal tax payment to the IRS for a business, using IRS Direct Pay.\n\nStep 1 — Open Website: go to IRS Direct Pay. Click on \"Make a Payment\". Click on \"Direct Pay with bank account\". Click on \"Pay business tax\". Click on \"Make a payment\".\n\nStep 2 — Select Payment Details: Reason for Payment — Balance Due / Estimated Tax. Apply Payment To — 1120 / 1065 / 941 etc. Tax Year — select relevant year.\n\nStep 3 — Verify Identity: enter title, business name, EIN, and address (as per last return).\n\nStep 4 — Make / Schedule Payment: select payment date (schedule), bank account number, routing number, payment amount, and payment date.\n\nStep 5 — Review & Submit: verify all details, then submit payment.\n\nStep 6 — Save Confirmation: save confirmation number. Download or screenshot receipt."}, {"id": "CB8", "title": "About ClearBooks CPA", "type": "About page", "date": "clearbookscpa.com", "text": "ClearBooks CPA is an Irvine-based CPA firm for small and medium-sized businesses. We give growing businesses and creators the planning, systems and clear numbers they need to grow.\n\nFounded by Sugam Sharma, CPA. Before founding ClearBooks CPA, Sugam worked in audit and tax at RSM US LLP, in tax at Goldman Sachs Wealth Management and in broker compensation at Cantor Fitzgerald. He was later the sole accountant at a VC-backed health-tech startup from Series B to Series C. He holds a B.S. in Business from the University of California, Riverside, and was selected for the AICPA Leadership Academy.\n\nSugam started ClearBooks CPA to give growing businesses CPA-level bookkeeping, tax planning and CFO support for one flat monthly fee.\n\nCalifornia CPA, license no. 145185. AICPA Leadership Academy. Elite-tier QuickBooks ProAdvisor. IRS PTIN holder, e-file authorized. Ramsey Trusted CPA firm.\n\nWe protect client data with Practice Protect, a security platform built for professional firms: multi-factor login, access controls and encrypted environments.\n\nClarity over complexity: we don't just track numbers — we turn them into next steps. Strategy, not scrambling: from planning to prep, we make sure you're always ahead of deadlines. Tech-first, human-backed: we use modern tools, and you always reach a real person on our team. Built for momentum: our systems and support grow with your business.\n\nClearBooks CPA is based in Irvine and serves small and medium-sized businesses across Los Angeles and Orange County, in person and online."}];
+var DEDUPE_OPEN_DOC = false;
+var DEMOTE_FIRST_PARA = false;
+var TOUR_STEPS = [{"target": "ask-form", "title": "Ask a question", "text": "Type a question about your firm's public pages. The demo answers with the exact passage it came from. Answers are taken from the passages shown — if we can't find support, we say so. Try: “What are the monthly pricing plans?”"}, {"target": "library", "title": "Browse your public pages", "text": "These excerpts come from your own website — service pages, pricing, tax deadlines and articles. Starter data so you can try the demo right away."}, {"target": "filter-chips", "title": "Filter by type", "text": "Show only the kind of page you need — service pages, articles, pricing or about."}, {"target": "uploader", "title": "Your own files", "text": "Drop in one of your own text files and ask it, right here in your browser. Nothing is uploaded — your files stay on your machine."}, {"target": "contact-cta", "title": "Email us", "text": "Like what you see? Tell us what you need — we reply by the next US business day. The product we deliver runs on your own machine, on all your files, with a local AI model. Missing something? Tell us — what firms ask for shapes what we build next."}];
+var SPOTLIGHTS = [{"key": "numbers", "title": "Numbers at a glance", "desc": "Every dollar figure in your public pages, with the sentence it came from.", "demo": false}, {"key": "dates", "title": "Deadlines & dates", "desc": "Every date mentioned in your public pages — in one list, with the passage it came from.", "demo": false}];
+var EXAMPLE_Q = "What are the monthly pricing plans?";
+var PAGE_SLUG = "clearbooks-cpa";
+
+
+var STOPWORDS = {};
+"a an the and or of to in on for with by at from as is are was were be been it its this that these those we our you your they he she his her not no do does did can could will would should what which who whom when where how much many i me my".split(" ").forEach(function(w){ STOPWORDS[w]=1; });
+var SYNONYMS = {lab:["laboratory"], doctor:["physician"], attorney:["lawyer"], lawyer:["attorney"], bill:["fee"], price:["fee"], cost:["fee"], payment:["fee"], owe:["pay"], money:["payment"]};
+var IRREGULAR_STEMS = {ow:"owe", owed:"owe", owing:"owe", move:"mov", paid:"pay", finding:"find"};
+// "findings" stems to "finding", not "find" (the stemmer only strips the
+// final "s"), so auditor questions never matched the finding doc. Conflate
+// here, the same pattern as owe/owed/owing above (2026-12-12).
+function stem(w){
+  if(w.length>4 && w.slice(-3)==="ies") w=w.slice(0,-3)+"y";
+  if(w.length>5 && w.slice(-3)==="ing") w=w.slice(0,-3);
+  if(w.length>4 && w.slice(-2)==="ed") w=w.slice(0,-2);
+  if(w.length>6 && w.slice(-4)==="ment") w=w.slice(0,-4);
+  if(w.length>3 && w.slice(-1)==="s" && w.slice(-2)!=="ss") w=w.slice(0,-1);
+  if(w.length>4 && w.slice(-2)==="al") w=w.slice(0,-2);
+  var n=w.length;
+  if(n>2 && w[n-1]===w[n-2] && "aeiou".indexOf(w[n-1])<0) w=w.slice(0,-1);
+  if(IRREGULAR_STEMS[w]) w=IRREGULAR_STEMS[w];
+  return w;
+}
+function tokenize(s){ return (s||"").toLowerCase().match(/[a-z0-9]+/g)||[]; }
+function queryTerms(q){
+  var out=[], seen={};
+  tokenize(q).forEach(function(raw){
+    if(STOPWORDS[raw]) return;
+    var t=stem(raw);
+    if(t.length<2||STOPWORDS[t]) return;
+    if(!seen[t]){seen[t]=1;out.push(t);}
+    (SYNONYMS[t]||[]).forEach(function(s){ s=stem(s); if(!seen[s]){seen[s]=1;out.push(s);} });
+  });
+  return out;
+}
+// Core (pre-synonym) terms, for the relevance gate below.
+function coreTerms(q){
+  var out=[], seen={};
+  tokenize(q).forEach(function(raw){
+    if(STOPWORDS[raw]) return;
+    var t=stem(raw);
+    if(t.length<2||STOPWORDS[t]) return;
+    if(!seen[t]){seen[t]=1;out.push(t);}
+  });
+  return out;
+}
+// --- relevance gate (2026-12-12): the demo promises it never guesses, so
+// the engine must refuse when the shown passages do not actually answer
+// the question. Three checks, all cheap and explainable:
+//  1. At least one question term must appear in the passages shown.
+//  2. Every question term must be a concept the library contains at all
+//     (df > 0, counting synonyms) — unless it is a generic modifier or
+//     light verb that never carries the question's topic ("key", "limit",
+//     "last", "cover", "remind", "say", "get", ...). A question about
+//     "profit", "weather" or a clinic's "revenue" fails here: the sample
+//     library holds no such concept, so any match is a coincidence.
+//     2026-12-12: "level", "value", "figure", "number", "name" added —
+//     placeholder nouns that never carry the topic ("What was the glucose
+//     level?"). "value" is also a METRIC_WORD below, so the owner's own
+//     value still refuses via check 3 even though the word is generic.
+//  3. A question about the owner's own finances (the firm's revenue /
+//     profit / cash, the practice's revenue, ...) cannot be answered from
+//     a sample library of CLIENT files, so it refuses — unless the
+//     question is about a documented rule ("revenue policy"), which the
+//     library does state, or the top document is one the visitor uploaded
+//     themselves (their own file may well contain the answer).
+var GENERIC_WORDS = {};
+"key main important general specific particular total overall basic common usual normal regular different various certain exact actual real current recent latest last next previous first second third new old full complete short long big small high low good bad right wrong same other another every each any all both one two three why whose whether say show list tell mean give ask look check remind cover include contain happen work take put set get make help need want use find know think see hear limit problem issue matter thing stuff something anything everything detail details info information question answer way kind type sort part side end start beginning today yesterday tomorrow now here there please thanks hello hi about per plus minus vs versus etc eg ie level value figure number name".split(" ").forEach(function(w){ GENERIC_WORDS[stem(w)]=1; });
+GENERIC_WORDS[stem("require")]=1; GENERIC_WORDS[stem("required")]=1; GENERIC_WORDS[stem("difference")]=1; GENERIC_WORDS[stem("between")]=1;
+var OWNER_WORDS = ["firm","firms","practice","practices","clinic","clinics","company","companies","office","business","our","your"];
+var METRIC_WORDS = ["revenue","profit","profits","income","earnings","salary","salaries","wage","wages","headcount","employees","employee","staff","cash","turnover","margin","valuation","value","worth"];
+var METRIC_CARVEOUT = ["policy","procedure","rules","checklist","agreement","contract","process"];
+function termCovered(t){
+  if((df[t]||0)>0) return true;
+  var syns=SYNONYMS[t]||[];
+  for(var i=0;i<syns.length;i++){ if((df[stem(syns[i])]||0)>0) return true; }
+  return false;
+}
+function hasWord(q, words){
+  var toks=tokenize(q);
+  for(var i=0;i<toks.length;i++){ if(words.indexOf(toks[i])>=0) return true; }
+  return false;
+}
+var N, docTF, docLen, df, avgdl, titleTF;
+function rebuildIndex(){
+  N=DOCS.length; docTF=[]; docLen=[]; df={};
+  DOCS.forEach(function(d){
+    var tf={}, toks=tokenize(d.text).map(stem), seen={};
+    toks.forEach(function(t){ tf[t]=(tf[t]||0)+1; });
+    docTF.push(tf); docLen.push(toks.length);
+    Object.keys(tf).forEach(function(t){ if(!seen[t]){seen[t]=1; df[t]=(df[t]||0)+1;} });
+  });
+  avgdl=docLen.reduce(function(a,b){return a+b;},0)/N;
+  titleTF=[];
+  DOCS.forEach(function(d){
+    var s={};
+    tokenize(d.title).map(stem).forEach(function(t){ if(t.length>1 && !STOPWORDS[t]) s[t]=1; });
+    titleTF.push(s);
+  });
+}
+rebuildIndex();
+function idf(t){ var d=df[t]||0; return Math.log(1+(N-d+0.5)/(d+0.5)); }
+function bm25(qterms,i){
+  var tf=docTF[i], score=0, k1=1.2, b=0.75;
+  qterms.forEach(function(t){
+    var f=tf[t]||0; if(!f) return;
+    score+=idf(t)*(f*(k1+1))/(f+k1*(1-b+b*docLen[i]/avgdl));
+  });
+  return score;
+}
+function paraScore(para,qterms){
+  var toks=tokenize(para).map(stem), tf={};
+  toks.forEach(function(t){ tf[t]=(tf[t]||0)+1; });
+  var s=0, matched=0;
+  qterms.forEach(function(t){ var f=tf[t]||0; if(f){ s+=idf(t)*(f/(f+1)); matched++; } });
+  return matched? s+0.3*matched : 0;
+}
+function searchKB(q){
+  var qterms=queryTerms(q);
+  if(!qterms.length) return {found:false, reason:"empty"};
+  var scored=DOCS.map(function(d,i){
+    var s=bm25(qterms,i), tm=0;
+    qterms.forEach(function(t){ if(titleTF[i][t]) tm++; });
+    return {doc:d, score:s+1.5*tm};
+  })
+    .filter(function(x){ return x.score>0; })
+    .sort(function(a,b){ return b.score-a.score; });
+  if(!scored.length) return {found:false, reason:"nomatch"};
+  // Answer from the single best document: its best-matching paragraph first,
+  // then its next best paragraph (or, if only one paragraph matched, its
+  // earliest other paragraph — so the answer reads as a coherent excerpt
+  // from the most relevant document, not a pointer from another one).
+  var topDoc=scored[0].doc;
+  var paras=topDoc.text.split("\n").map(function(p,i){ return {doc:topDoc, text:p.trim(), score:paraScore(p.trim(),qterms), idx:i}; }).filter(function(p){ return p.text; });
+  // Medical only: the first paragraph of each document is a header line
+  // (title + author/patient), not an answer. Demote it, and never let it
+  // lead the answer: if it still wins, lead with the best substantive
+  // paragraph and keep the header as the second passage. The title still
+  // shows as the citation.
+  if(typeof DEMOTE_FIRST_PARA!=="undefined" && DEMOTE_FIRST_PARA){
+    paras.forEach(function(p){ if(p.idx===0) p.score*=0.25; });
+  }
+  paras.sort(function(a,b){ return (b.score-a.score) || (a.idx-b.idx); });
+  if(typeof DEMOTE_FIRST_PARA!=="undefined" && DEMOTE_FIRST_PARA && paras.length>1 && paras[0].idx===0){
+    var h0=paras.shift();
+    paras.splice(1,0,h0);
+  }
+  var top=paras.slice(0,2);
+  // --- relevance gate (2026-12-12; see the GENERIC_WORDS comment above) ---
+  var shownToks={};
+  top.forEach(function(p){ tokenize(p.text).map(stem).forEach(function(t){ shownToks[t]=1; }); });
+  var matchedShown=0;
+  qterms.forEach(function(t){ if(shownToks[t]) matchedShown++; });
+  if(!matchedShown) return {found:false, reason:"nomatch"};
+  var core=coreTerms(q);
+  for(var gi=0; gi<core.length; gi++){
+    if(!GENERIC_WORDS[core[gi]] && !termCovered(core[gi])) return {found:false, reason:"nomatch"};
+  }
+  if(!topDoc.user && hasWord(q, OWNER_WORDS) && hasWord(q, METRIC_WORDS) && !hasWord(q, METRIC_CARVEOUT)){
+    return {found:false, reason:"nomatch"};
+  }
+  var others=scored.slice(1,5).map(function(x){ return x.doc; });
+  return {found:true, query:q, passages:top, others:others};
+}
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function highlight(text,qterms){
+  var out=esc(text);
+  qterms.forEach(function(t){
+    var re=new RegExp("("+t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi");
+    out=out.replace(re,"<mark>$1</mark>");
+  });
+  return out;
+}
+function renderAnswer(res){
+  var box=document.getElementById("answer");
+  if(!res.found){
+    box.innerHTML='<p><strong>Not in your public pages.</strong> '+(res.reason==="empty"?"Type a question about your public pages below.":"None of your public pages below contain an answer to that. The real Havenkeep answers the same way about your own files — it never guesses.")+'</p>';
+    return;
+  }
+  var qterms=queryTerms(res.query);
+  var dedupe=(typeof DEDUPE_OPEN_DOC!=="undefined") && DEDUPE_OPEN_DOC;
+  var seenDocs={};
+  var fromUser=res.passages.length && res.passages[0].doc && res.passages[0].doc.user;
+  var h='<p class="ans-label">Answer — from '+(fromUser?'your file (this browser only)':'your public pages')+'</p>';
+  res.passages.forEach(function(p){
+    var showBtn=!dedupe || !seenDocs[p.doc.id];
+    seenDocs[p.doc.id]=1;
+    h+='<blockquote>'+highlight(p.text,qterms)+'</blockquote><p class="cite">Source: '+esc(p.doc.title)+' — '+esc(p.doc.type)+', '+esc(p.doc.date)+(showBtn?' &nbsp;<button class="open-doc" data-doc="'+p.doc.id+'">Open document</button>':'')+'</p>';
+  });
+  if(res.others.length){
+    h+='<p class="ans-label">Also relevant</p><ul>';
+    res.others.forEach(function(d){ h+='<li><button class="open-doc" data-doc="'+d.id+'">'+esc(d.title)+'</button> — '+esc(d.type)+', '+esc(d.date)+'</li>'; });
+    h+='</ul>';
+  }
+  box.innerHTML=h;
+}
+var currentFilter="All";
+function docTypes(){
+  var seen={}, out=[];
+  DOCS.forEach(function(d){ if(!seen[d.type]){seen[d.type]=1; out.push(d.type);} });
+  return out;
+}
+function visibleDocs(){
+  if(currentFilter==="All") return DOCS;
+  return DOCS.filter(function(d){ return d.type===currentFilter; });
+}
+function setFilter(t){
+  currentFilter=t;
+  renderFilterChips();
+  renderLibrary();
+}
+function renderFilterChips(){
+  var wrap=document.getElementById("filter-chips"); if(!wrap) return;
+  var types=["All"].concat(docTypes());
+  wrap.innerHTML=types.map(function(t){
+    return '<button type="button" class="filter-chip" data-filter="'+esc(t)+'" aria-pressed="'+(t===currentFilter)+'">'+esc(t)+'</button>';
+  }).join("");
+}
+function renderLibrary(){
+  var list=document.getElementById("doc-list");
+  var shown=visibleDocs();
+  var h="";
+  shown.forEach(function(d){
+    h+='<div class="doc" id="doc-'+d.id+'"><button class="doc-head" data-doc="'+d.id+'" aria-expanded="false"><span class="doc-title">'+esc(d.title)+(d.user?' <span class="user-badge">Your file (this browser only)</span>':'')+'</span><span class="doc-meta">'+esc(d.type)+' &middot; '+esc(d.date)+'</span></button><div class="doc-body" hidden>'+d.text.split("\n").filter(function(x){return x.trim();}).map(function(p){ return "<p>"+esc(p.trim())+"</p>"; }).join("")+'</div></div>';
+  });
+  list.innerHTML=h;
+  var count=document.getElementById("lib-count"); if(count) count.textContent=String(DOCS.length);
+  var note=document.getElementById("lib-note");
+  if(note){
+    if(currentFilter!=="All") note.textContent="Showing "+shown.length+" of "+DOCS.length+" documents — tap “All” to see everything.";
+    else if(userDocs.length) note.textContent="Tap any document to read it in full. "+userDocs.length+" of these are your files, kept in this browser only.";
+    else note.textContent="";
+  }
+}
+function openDoc(id){
+  var el=document.getElementById("doc-"+id); if(!el) return;
+  var body=el.querySelector(".doc-body"), head=el.querySelector(".doc-head");
+  var willOpen=body.hidden;
+  document.querySelectorAll(".doc-body").forEach(function(b){ b.hidden=true; });
+  document.querySelectorAll(".doc-head").forEach(function(b){ b.setAttribute("aria-expanded","false"); });
+  if(willOpen){ body.hidden=false; head.setAttribute("aria-expanded","true"); el.scrollIntoView({behavior:"smooth",block:"nearest"}); }
+}
+// --- visitor's own files (browser only; never uploaded) ---
+var userDocs=[], userSeq=0;
+function updateRemoveButton(){
+  var b=document.getElementById("remove-files"); if(b) b.hidden=userDocs.length===0;
+}
+function addUserDoc(name, text){
+  var doc={id:"U"+(++userSeq), title:name, type:"Your file", date:"This browser only", text:text||"", user:true};
+  DOCS.push(doc); userDocs.push(doc);
+  rebuildIndex(); renderFilterChips(); renderLibrary(); updateRemoveButton(); refreshSpotlights();
+  return doc;
+}
+function removeUserDocs(){
+  if(!userDocs.length) return;
+  DOCS=DOCS.filter(function(d){ return !d.user; });
+  userDocs=[];
+  if(currentFilter==="Your file") currentFilter="All";
+  rebuildIndex(); renderFilterChips(); renderLibrary(); updateRemoveButton(); refreshSpotlights();
+  // The shown answer may cite a file that no longer exists: clear it rather
+  // than leave a stale citation on screen (2026-12-11).
+  var box=document.getElementById("answer"); if(box) box.innerHTML="";
+}
+function handleFiles(fileList){
+  var files=Array.prototype.slice.call(fileList||[]);
+  var status=document.getElementById("upload-status");
+  function say(msg){ if(status) status.textContent=msg; }
+  if(!files.length) return;
+  var room=5-userDocs.length;
+  if(room<=0){ say("You already have 5 files in this demo. Remove them to add different ones."); return; }
+  if(files.length>room){ say("Only "+room+" more file"+(room===1?"":"s")+" fit in this demo — adding the first "+room+"."); files=files.slice(0,room); }
+  var accepted=[".txt",".md",".csv"];
+  var pending=0, added=0, problems=[];
+  function done(){
+    if(pending>0) return;
+    updateRemoveButton();
+    var msg="";
+    if(added) msg+=added+" file"+(added===1?"":"s")+" added — ask the demo about them.";
+    if(problems.length) msg+=(msg?" ":"")+"Couldn't add: "+problems.join("; ")+".";
+    if(msg) say(msg);
+  }
+  files.forEach(function(f){
+    var name=f.name||"file";
+    var dot=name.lastIndexOf(".");
+    var ext=dot>=0? name.slice(dot).toLowerCase() : "";
+    if(accepted.indexOf(ext)<0){ problems.push(name+" — only .txt, .md and .csv files"); return; }
+    if(f.size>1024*1024){ problems.push(name+" — over the 1 MB limit"); return; }
+    if(typeof FileReader==="undefined"){ problems.push(name+" — this browser can't read files"); return; }
+    pending++;
+    var r=new FileReader();
+    r.onload=function(){ try{ addUserDoc(name, String(r.result||"")); added++; }catch(e){ problems.push(name+" — couldn't be read as text"); } pending--; done(); };
+    r.onerror=function(){ problems.push(name+" — couldn't be read as text"); pending--; done(); };
+    try{ r.readAsText(f); }catch(e){ problems.push(name+" — couldn't be read as text"); pending--; done(); }
+  });
+  done();
+}
+
+// --- sentence helpers + data extractors (read DOCS: samples + uploaded files) ---
+function sentencesOf(text){
+  var m=(text||"").replace(/\n/g," ").match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)||[];
+  return m.map(function(s){ return s.trim(); }).filter(function(s){ return s; });
+}
+var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function extractDates(){
+  var out=[], seen={};
+  DOCS.forEach(function(d){
+    sentencesOf(d.text).forEach(function(s){
+      var re=/\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})(?:,\s*(\d{4}))?\b/g, m;
+      while((m=re.exec(s))){
+        var key=d.id+"|"+s+"|"+m[0];
+        if(seen[key]) continue; seen[key]=1;
+        var year=m[3]?parseInt(m[3],10):9999;
+        out.push({date:m[0], sort:year*10000+(MONTHS.indexOf(m[1])+1)*100+parseInt(m[2],10), rel:false, sentence:s, doc:d});
+      }
+      var rr=/\bwithin\s+(\d+)\s+days?\b/gi, r;
+      while((r=rr.exec(s))){
+        var k2=d.id+"|"+s+"|"+r[0];
+        if(seen[k2]) continue; seen[k2]=1;
+        out.push({date:r[0], sort:99999999, rel:true, sentence:s, doc:d});
+      }
+    });
+  });
+  out.sort(function(a,b){ return a.sort-b.sort; });
+  return out;
+}
+function extractNumbers(){
+  var out=[], seen={};
+  DOCS.forEach(function(d){
+    sentencesOf(d.text).forEach(function(s){
+      var re=/\$[\d,]+(?:\.\d{2})?|\b\d+(?:\.\d+)?%/g, m;
+      while((m=re.exec(s))){
+        var key=d.id+"|"+s+"|"+m[0];
+        if(seen[key]) continue; seen[key]=1;
+        out.push({figure:m[0], sentence:s, doc:d});
+      }
+    });
+  });
+  return out;
+}
+function extractLabeled(labels){
+  var out=[];
+  DOCS.forEach(function(d){
+    d.text.split("\n").forEach(function(p){
+      var t=p.trim();
+      labels.forEach(function(lb){
+        if(t.indexOf(lb+".")===0) out.push({label:lb, text:t.slice(lb.length+1).trim(), doc:d});
+      });
+    });
+  });
+  return out;
+}
+
+// --- industry spotlight renderers (pure functions of DOCS; return HTML) ---
+function renderDateList(){
+  var ds=extractDates();
+  if(!ds.length) return '<p>Not in your public pages.</p>';
+  var h='<ul>';
+  ds.forEach(function(x){
+    h+='<li><strong>'+esc(x.date)+'</strong> — '+esc(x.sentence)+' <span class="cite">('+esc(x.doc.title)+')</span></li>';
+  });
+  return h+'</ul>';
+}
+function renderNumbers(){
+  var ns=extractNumbers();
+  if(!ns.length) return '<p>Not in your public pages.</p>';
+  var shown=ns.slice(0,12);
+  var h='<ul>';
+  shown.forEach(function(x){ h+='<li><strong>'+esc(x.figure)+'</strong> — '+esc(x.sentence)+' <span class="cite">('+esc(x.doc.title)+')</span></li>'; });
+  h+='</ul>';
+  if(ns.length>12) h+='<p class="cite">Showing 12 of '+ns.length+' figures.</p>';
+  return h;
+}
+function renderCarePlan(){
+  var items=extractLabeled(["Goal","Medication","Follow-up"]);
+  if(!items.length) return '<p>Not in your public pages.</p>';
+  var order={"Goal":0,"Medication":1,"Follow-up":2};
+  items.sort(function(a,b){ return order[a.label]-order[b.label]; });
+  var h="";
+  items.forEach(function(x){
+    h+='<p><strong>'+esc(x.label)+'.</strong> '+esc(x.text)+' <span class="cite">('+esc(x.doc.title)+')</span></p>';
+  });
+  return h;
+}
+function renderMeds(){
+  var meds=extractLabeled(["Medication"]);
+  var pol=null;
+  DOCS.forEach(function(d){ if(/refill/i.test(d.title)) pol=d; });
+  var h="";
+  if(meds.length){
+    h+='<p class="ans-label">Medications</p><ul>';
+    meds.forEach(function(x){ h+='<li>'+esc(x.text)+' <span class="cite">('+esc(x.doc.title)+')</span></li>'; });
+    h+='</ul>';
+  }
+  if(pol){
+    h+='<p class="ans-label">Refill policy — '+esc(pol.title)+'</p>';
+    pol.text.split("\n").filter(function(p){ return p.trim(); }).forEach(function(p){ h+='<p>'+esc(p.trim())+'</p>'; });
+  }
+  if(!h) return '<p>Not in your public pages.</p>';
+  return h;
+}
+function renderAudit(){
+  var docs=DOCS.filter(function(d){ return d.type==="Review memo" || /audit/i.test(d.title); });
+  if(!docs.length) return '<p>Not in your public pages.</p>';
+  var h="";
+  docs.forEach(function(d){
+    h+='<p class="ans-label">'+esc(d.title)+' — '+esc(d.date)+'</p>';
+    d.text.split("\n").filter(function(p){ return p.trim(); }).forEach(function(p){ h+='<p>'+esc(p.trim())+'</p>'; });
+  });
+  return h;
+}
+function renderCompare(){
+  var eng=null;
+  DOCS.forEach(function(d){ if(/version 2/i.test(d.text) && /version 1/i.test(d.text)) eng=d; });
+  if(!eng) return '<p>Not in your public pages.</p>';
+  var paras=eng.text.split("\n").map(function(p){ return p.trim(); }).filter(function(p){ return p; });
+  var vPara="";
+  paras.forEach(function(p){ if(/version 2/i.test(p)) vPara=p; });
+  var dm=vPara.match(/Version 1,?\s+dated\s+([A-Z][a-z]+ \d{1,2}, \d{4})/i);
+  var d1=dm?dm[1]:"the date in the sample library";
+  var h='<p><span class="demo-tag">Demo — with the sample data</span></p><p>The sample library holds the current version in full. The old version is known only by its date and status — its full text is not in the sample library.</p>';
+  h+='<div class="compare"><div class="compare-col"><h4>Version 2 — '+esc(eng.date)+'</h4>';
+  paras.forEach(function(p){
+    if(p===vPara) h+='<p><mark>'+esc(p)+'</mark></p>';
+    else h+='<p>'+esc(p)+'</p>';
+  });
+  h+='</div><div class="compare-col"><h4>Version 1 — '+esc(d1)+'</h4><p><strong>Full text not in the sample library.</strong></p><blockquote>'+esc(vPara)+'</blockquote><p>Known from the library: dated '+esc(d1)+'; superseded by version 2; not in effect.</p></div></div>';
+  return h;
+}
+function renderSpotlight(key){
+  if(key==="compare") return renderCompare();
+  if(key==="dates") return renderDateList();
+  if(key==="careplan") return renderCarePlan();
+  if(key==="meds") return renderMeds();
+  if(key==="numbers") return renderNumbers();
+  if(key==="audit") return renderAudit();
+  return "<p>Not available.</p>";
+}
+function refreshSpotlights(){
+  if(typeof document==="undefined") return;
+  document.querySelectorAll(".spot-toggle").forEach(function(b){
+    var key=b.getAttribute("data-spotlight");
+    var body=document.getElementById("spot-"+key);
+    if(body && !body.hidden) body.innerHTML=renderSpotlight(key);
+  });
+}
+
+// --- guided tour (first visit only; localStorage remembers) ---
+var tourIndex=-1, tourPrev=null;
+// The seen flag is keyed per page (2026-12-11: one site-wide key meant the
+// tour auto-started only on the first vertical a visitor opened; medical
+// and finance never auto-started after law). PAGE_SLUG is defined before
+// this engine runs, so it is available here.
+function tourKey(){ return "havenkeep-tour-seen-" + (typeof PAGE_SLUG!=="undefined" ? PAGE_SLUG : "page"); }
+function tourSeen(){
+  try{ return typeof localStorage!=="undefined" && localStorage.getItem(tourKey())==="1"; }catch(e){ return true; }
+}
+function markTourSeen(){
+  try{ if(typeof localStorage!=="undefined") localStorage.setItem(tourKey(),"1"); }catch(e){}
+}
+function setHighlight(el,on){
+  if(!el || !el.style) return;
+  if(on){ el.style.outline="3px solid #1f5fa6"; el.style.outlineOffset="4px"; el.style.position="relative"; el.style.zIndex="60"; }
+  else { el.style.outline=""; el.style.outlineOffset=""; el.style.position=""; el.style.zIndex=""; }
+}
+function showTourStep(i){
+  var overlay=document.getElementById("tour-overlay");
+  if(!overlay || !TOUR_STEPS.length) return;
+  if(tourPrev) setHighlight(tourPrev,false);
+  if(i<0 || i>=TOUR_STEPS.length){ endTour(); return; }
+  tourIndex=i;
+  var step=TOUR_STEPS[i];
+  var target=document.getElementById(step.target);
+  if(target){ if(target.scrollIntoView) target.scrollIntoView({behavior:"smooth",block:"center"}); setHighlight(target,true); tourPrev=target; }
+  var title=document.getElementById("tour-title"); if(title) title.textContent=step.title;
+  var text=document.getElementById("tour-text"); if(text) text.textContent=step.text;
+  var count=document.getElementById("tour-count"); if(count) count.textContent="Step "+(i+1)+" of "+TOUR_STEPS.length;
+  var back=document.getElementById("tour-back"); if(back) back.disabled=(i===0);
+  var next=document.getElementById("tour-next"); if(next) next.textContent=(i===TOUR_STEPS.length-1)?"Finish":"Next";
+  overlay.hidden=false;
+}
+function endTour(){
+  var overlay=document.getElementById("tour-overlay");
+  if(overlay) overlay.hidden=true;
+  if(tourPrev) setHighlight(tourPrev,false);
+  tourPrev=null; tourIndex=-1;
+  markTourSeen();
+}
+function startTour(){ showTourStep(0); }
+function maybeStartTour(){
+  if(tourSeen()) return;
+  setTimeout(function(){ if(!tourSeen()) startTour(); }, 600);
+}
+function goTo(id){ var el=document.getElementById(id); if(el && el.scrollIntoView) el.scrollIntoView({behavior:"smooth",block:"start"}); }
+
+if(typeof document!=="undefined" && document.getElementById("ask-form")){
+  renderFilterChips();
+  renderLibrary();
+  document.getElementById("ask-form").addEventListener("submit",function(e){
+    e.preventDefault();
+    var q=document.getElementById("ask-input").value.trim();
+    renderAnswer(searchKB(q));
+  });
+  document.querySelectorAll(".chip").forEach(function(c){
+    c.addEventListener("click",function(){
+      document.getElementById("ask-input").value=c.getAttribute("data-q");
+      renderAnswer(searchKB(c.getAttribute("data-q")));
+    });
+  });
+  document.addEventListener("click",function(e){
+    var t=e.target.closest? e.target.closest("[data-doc]") : null;
+    if(t) openDoc(t.getAttribute("data-doc"));
+  });
+  var fc=document.getElementById("filter-chips");
+  if(fc) fc.addEventListener("click",function(e){
+    var t=e.target.closest? e.target.closest("[data-filter]") : null;
+    if(t) setFilter(t.getAttribute("data-filter"));
+  });
+  document.querySelectorAll(".feature-card").forEach(function(card){
+    card.addEventListener("click",function(){
+      var f=card.getAttribute("data-feature");
+      if(f==="ask"){
+        goTo("ask-form");
+        var inp=document.getElementById("ask-input");
+        if(inp){ if(!inp.value && typeof EXAMPLE_Q!=="undefined") inp.value=EXAMPLE_Q; if(inp.focus) inp.focus(); }
+      } else if(f==="browse"){ goTo("library"); }
+      else if(f==="filter"){
+        goTo("filter-chips");
+        var first=document.querySelector(".filter-chip");
+        if(first && first.focus) first.focus();
+      }
+      else if(f==="upload"){
+        goTo("uploader");
+        var fi=document.getElementById("file-input");
+        if(fi && fi.click) fi.click();
+      }
+    });
+  });
+  var fi=document.getElementById("file-input");
+  if(fi) fi.addEventListener("change",function(){ handleFiles(fi.files); fi.value=""; });
+  var rf=document.getElementById("remove-files");
+  if(rf) rf.addEventListener("click",function(){
+    removeUserDocs();
+    var st=document.getElementById("upload-status");
+    if(st) st.textContent="Your files are removed.";
+  });
+  document.querySelectorAll(".spot-toggle").forEach(function(b){
+    b.addEventListener("click",function(){
+      var key=b.getAttribute("data-spotlight");
+      var body=document.getElementById("spot-"+key); if(!body) return;
+      if(body.hidden){ body.innerHTML=renderSpotlight(key); body.hidden=false; b.textContent="Hide"; }
+      else { body.hidden=true; b.textContent="Show"; }
+    });
+  });
+  var tb=document.getElementById("tour-back"); if(tb) tb.addEventListener("click",function(){ showTourStep(tourIndex-1); });
+  var tn=document.getElementById("tour-next"); if(tn) tn.addEventListener("click",function(){ showTourStep(tourIndex+1); });
+  var ts=document.getElementById("tour-skip"); if(ts) ts.addEventListener("click",function(){ endTour(); });
+  var ta=document.getElementById("tour-again"); if(ta) ta.addEventListener("click",function(){ startTour(); });
+  var cb=document.getElementById("copy-email");
+  if(cb) cb.addEventListener("click",function(){
+    var st=document.getElementById("copy-status");
+    function done(ok){ if(st) st.textContent=ok?"Copied.":"Copy failed — the address is starsxxm@gmail.com."; }
+    if(typeof navigator!=="undefined" && navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText("starsxxm@gmail.com").then(function(){ done(true); },function(){ done(false); });
+    } else done(false);
+  });
+  maybeStartTour();
+}
+
+
+</script>
+</body>
+</html>
