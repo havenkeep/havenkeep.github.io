@@ -120,7 +120,7 @@
 <h2>Try it with your own file</h2>
 <p>Upload a plain-text file (.txt, .md or .csv — up to 5 files, 1 MB each) and ask the demo about it. This page is a working browser demo: it searches by keywords over the sample library plus your files. <strong>Your files stay in your browser — nothing is uploaded.</strong></p>
 <p class="upload-note">Text files for this demo — PDFs and other formats are not supported here.</p>
-<p class="upload-warn"><strong>Please don't upload confidential client files to a demo page. Use test or non-sensitive text.</strong></p>
+<p class="upload-warn"><strong>Please don't upload confidential patient files to a demo page. Use test or non-sensitive text.</strong></p>
 <p class="upload-note">PDF and Word files are supported in the real product; this demo takes plain text only.</p>
 <p class="upload-note">This page makes no network requests with your text — check your browser's network tab.</p>
 <label class="upload-area" for="file-input">Choose text files to add<span class="upload-hint">.txt, .md, .csv · max 5 files · 1 MB each</span></label>
@@ -188,7 +188,10 @@ var PAGE_SLUG = "medical";
 var STOPWORDS = {};
 "a an the and or of to in on for with by at from as is are was were be been it its this that these those we our you your they he she his her not no do does did can could will would should what which who whom when where how much many i me my".split(" ").forEach(function(w){ STOPWORDS[w]=1; });
 var SYNONYMS = {lab:["laboratory"], doctor:["physician"], attorney:["lawyer"], lawyer:["attorney"], bill:["fee"], price:["fee"], cost:["fee"], payment:["fee"], owe:["pay"], money:["payment"]};
-var IRREGULAR_STEMS = {ow:"owe", owed:"owe", owing:"owe", move:"mov", paid:"pay"};
+var IRREGULAR_STEMS = {ow:"owe", owed:"owe", owing:"owe", move:"mov", paid:"pay", finding:"find"};
+// "findings" stems to "finding", not "find" (the stemmer only strips the
+// final "s"), so auditor questions never matched the finding doc. Conflate
+// here, the same pattern as owe/owed/owing above (2026-12-12).
 function stem(w){
   if(w.length>4 && w.slice(-3)==="ies") w=w.slice(0,-3)+"y";
   if(w.length>5 && w.slice(-3)==="ing") w=w.slice(0,-3);
@@ -234,6 +237,10 @@ function coreTerms(q){
 //     "last", "cover", "remind", "say", "get", ...). A question about
 //     "profit", "weather" or a clinic's "revenue" fails here: the sample
 //     library holds no such concept, so any match is a coincidence.
+//     2026-12-12: "level", "value", "figure", "number", "name" added —
+//     placeholder nouns that never carry the topic ("What was the glucose
+//     level?"). "value" is also a METRIC_WORD below, so the owner's own
+//     value still refuses via check 3 even though the word is generic.
 //  3. A question about the owner's own finances (the firm's revenue /
 //     profit / cash, the practice's revenue, ...) cannot be answered from
 //     a sample library of CLIENT files, so it refuses — unless the
@@ -241,9 +248,9 @@ function coreTerms(q){
 //     library does state, or the top document is one the visitor uploaded
 //     themselves (their own file may well contain the answer).
 var GENERIC_WORDS = {};
-"key main important general specific particular total overall basic common usual normal regular different various certain exact actual real current recent latest last next previous first second third new old full complete short long big small high low good bad right wrong same other another every each any all both one two three why whose whether say show list tell mean give ask look check remind cover include contain happen work take put set get make help need want use find know think see hear limit problem issue matter thing stuff something anything everything detail details info information question answer way kind type sort part side end start beginning today yesterday tomorrow now here there please thanks hello hi about per plus minus vs versus etc eg ie".split(" ").forEach(function(w){ GENERIC_WORDS[stem(w)]=1; });
+"key main important general specific particular total overall basic common usual normal regular different various certain exact actual real current recent latest last next previous first second third new old full complete short long big small high low good bad right wrong same other another every each any all both one two three why whose whether say show list tell mean give ask look check remind cover include contain happen work take put set get make help need want use find know think see hear limit problem issue matter thing stuff something anything everything detail details info information question answer way kind type sort part side end start beginning today yesterday tomorrow now here there please thanks hello hi about per plus minus vs versus etc eg ie level value figure number name".split(" ").forEach(function(w){ GENERIC_WORDS[stem(w)]=1; });
 var OWNER_WORDS = ["firm","firms","practice","practices","clinic","clinics","company","companies","office","business","our","your"];
-var METRIC_WORDS = ["revenue","profit","profits","income","earnings","salary","salaries","wage","wages","headcount","employees","employee","staff","cash","turnover","margin","valuation","worth"];
+var METRIC_WORDS = ["revenue","profit","profits","income","earnings","salary","salaries","wage","wages","headcount","employees","employee","staff","cash","turnover","margin","valuation","value","worth"];
 var METRIC_CARVEOUT = ["policy","procedure","rules","checklist","agreement","contract","process"];
 function termCovered(t){
   if((df[t]||0)>0) return true;
