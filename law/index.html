@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Havenkeep for Law Firms — A document Q&amp;A system that runs on your firm's own machine</title>
-<meta name="description" content="Try a working demo: ask the sample case library a question and get an answer with citations. Havenkeep runs entirely on your law firm's own hardware. Nothing ever leaves your office.">
+<meta name="description" content="Try a working demo: ask the sample case library a question and get an answer with citations. Havenkeep runs entirely on your law firm's own hardware. The software sends nothing out.">
 <style>
   body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1a1a1a; max-width: 640px; margin: 0 auto; padding: 64px 24px; line-height: 1.65; }
   h1 { font-size: 32px; margin: 0 0 8px; letter-spacing: -0.5px; }
@@ -79,14 +79,33 @@
   #tour-next { background: #1f5fa6; color: #fff; border: 0; }
   #tour-back { background: #fff; border: 1px solid #999; }
   #tour-skip { background: none; border: 0; color: #1f5fa6; text-decoration: underline; }
+  .price-block { background: #f4f8fc; border: 1px solid #c8d9ea; border-radius: 8px; padding: 16px 18px; margin: 20px 0 8px; }
+  .price-block h2 { margin-top: 0; }
+  .checked-block { background: #f4f8fc; border: 1px solid #c8d9ea; border-radius: 8px; padding: 12px 16px; margin: 16px 0 8px; font-size: 15px; }
+  .faq p { margin: 10px 0; }
+  .upload-warn { background: #fff4d6; border: 1px solid #e8c96a; border-radius: 8px; padding: 10px 12px; font-size: 15px; }
+  .copy-btn { background: #fff; border: 1px solid #1f5fa6; color: #1f5fa6; border-radius: 999px; padding: 4px 12px; cursor: pointer; font-size: 14px; font-family: inherit; margin-left: 6px; }
+  .cross-nav { font-size: 14px; color: #555; }
+  .privacy-line { font-size: 14px; color: #555; }
 </style>
 </head>
 <body>
 <h1>Havenkeep</h1>
 <p class="tagline">A document Q&amp;A system that runs on your law firm's own machine.</p>
-<div class="banner"><strong>Online demo — sample library</strong>Every document on this page is fictional, written for demonstration only. The real Havenkeep indexes your firm's own files, on your firm's own machine — nothing here is your data, and nothing you type leaves this page.</div>
-<h2>Try it now — ask the sample library</h2>
-<p>Type a question. The demo searches the sample documents below — and any files you upload — and answers with citations. If the answer isn't in the files, it says so.</p>
+<div class="banner"><strong>Online demo — sample library</strong>Every document on this page is fictional, written for demonstration only. This is a simplified preview: the browser demo searches by keywords over the sample files and any text file you drop in. The real Havenkeep indexes your firm's own files, on your firm's own machine — nothing here is your data, and nothing you type leaves this page.</div>
+<h2>What Havenkeep is</h2>
+<p>Ask your firm's case files a question. Every answer carries its source — one click takes you to the exact passage it came from. If the answer isn't in your files, it says so.</p>
+<ul>
+  <li><strong>Your files stay yours.</strong> The system runs on one machine inside your office. Files are indexed, never moved, modified, or deleted. The software sends nothing out. Your own firewall enforces it, and you can verify that in your own logs.</li>
+  <li><strong>Every answer is verifiable.</strong> Every answer links to the passage it came from (page or clause). Newer and older versions of the same document are flagged. An audit log your firm owns.</li>
+</ul>
+<div class="checked-block"><p><strong>Checked, not claimed.</strong> Lab checks on the real product (November 2026): 142/142 matter-permission checks passed; 61/61 permission tests passed; the same question asked twice gets a byte-identical answer; a question with no answer in the files gets the same refusal sentence every time.</p></div>
+<h2>Who it's for</h2>
+<p>Small and mid-sized law firms — 10 to 50 people — whose case files live on their own machines or a local document system, and who want their own documents to answer back.</p>
+
+<div class="price-block" id="price"><h2>Price &amp; status</h2><p><strong>$2,400 one-time per deployment.</strong> Flagship ($4,900) is waitlisted.</p><p>One-time licence, per deployment. Runs on a standard office server (hardware not included — we'll give you the spec; your IT provider installs it). Optional support &amp; update plan $480/yr after year 1. Light uses a smaller local model: answers are more concise and less polished than the Flagship edition, but finding and citing the passage works the same.</p><p>Light is built and tested in our lab. We're now inviting a small number of pilot firms, usually through their IT provider. Interested? Email us.</p></div>
+<h2>Try a simplified preview — ask the sample library</h2>
+<p>Type a question. This is a simplified preview of the real product: the demo searches by keywords over the sample documents below — and any files you upload — and answers with citations. If the answer isn't in the files, it says so.</p>
 <form id="ask-form" action="#" onsubmit="return false;">
 <div class="askbox"><textarea id="ask-input" rows="2" placeholder="Ask about the sample files&hellip;" aria-label="Ask a question"></textarea><button type="submit">Ask</button></div>
 </form>
@@ -96,11 +115,14 @@
     <button type="button" class="chip" data-q="Which version of the engagement letter did the client sign?">Which version of the engagement letter did the client sign?</button>
     <button type="button" class="chip" data-q="What are our hourly rates and retainer?">What are our hourly rates and retainer?</button>
 </div>
-<div class="answer" id="answer" aria-live="polite"><p>Ask a question above, or tap an example. Answers come only from the sample documents below and any files you upload — nothing is made up.</p></div>
+<div class="answer" id="answer" aria-live="polite"><p>Ask a question above, or tap an example. Answers are taken from the passages shown. If we can't find support, we say so — and you can check every answer against its source.</p></div>
 <div class="uploader" id="uploader">
 <h2>Try it with your own file</h2>
 <p>Upload a plain-text file (.txt, .md or .csv — up to 5 files, 1 MB each) and ask the demo about it. This page is a working browser demo: it searches by keywords over the sample library plus your files. <strong>Your files stay in your browser — nothing is uploaded.</strong></p>
 <p class="upload-note">Text files for this demo — PDFs and other formats are not supported here.</p>
+<p class="upload-warn"><strong>Please don't upload confidential client files to a demo page. Use test or non-sensitive text.</strong></p>
+<p class="upload-note">PDF and Word files are supported in the real product; this demo takes plain text only.</p>
+<p class="upload-note">This page makes no network requests with your text — check your browser's network tab.</p>
 <label class="upload-area" for="file-input">Choose text files to add<span class="upload-hint">.txt, .md, .csv · max 5 files · 1 MB each</span></label>
 <input type="file" id="file-input" accept=".txt,.md,.csv" multiple hidden>
 <p id="upload-status" aria-live="polite"></p>
@@ -115,29 +137,31 @@
   <button type="button" class="feature-card" data-feature="upload"><strong>Upload your own files</strong><span>Add your own matter files (.txt, .md, .csv) and ask about them — in this browser only.</span></button>
 </div>
 <p><button type="button" class="tour-again" id="tour-again">Take the tour again</button></p>
-<div class="contact-cta" id="contact-cta"><a class="cta-button" href="mailto:starsxxm@gmail.com">Email us</a><p>Email us to talk about your firm's files — we reply within one business day.</p></div>
-<div class="demo-note"><p><strong>About this page.</strong> What you are using here is the browser demo — it works on the sample files and any text file you drop in, right here in your browser. The product we deliver runs on your own machine, on all your files, with a local AI model. It includes everything you see here, plus more. Need something specific? We build custom features to your requirements — tell us by email (the Email us button above).</p></div>
+<div class="contact-cta" id="contact-cta"><a class="cta-button" href="mailto:starsxxm@gmail.com?subject=Havenkeep%20%E2%80%94%20law%20firm%20question&body=How%20our%20firm%20finds%20files%20today%3A%20">Get the recorded demo of the real product (2:22) — reply with one line about how your firm finds files today</a><p>Or write to us directly: <a href="mailto:starsxxm@gmail.com">starsxxm@gmail.com</a> <button type="button" class="copy-btn" id="copy-email">Copy</button> <span id="copy-status" aria-live="polite"></span></p><p>We reply by the next US business day.</p><p>Are you the firm's IT provider? Email us — we have a partner program.</p></div>
+<div class="demo-note"><p><strong>About this page.</strong> The browser demo is a simplified preview. The Light edition delivers cited Q&amp;A, clause finding, per-person permissions and an audit log. The tools in the 'Previews' section are in development. Missing something? Tell us — what firms ask for shapes what we build next.</p></div>
+<h2>Questions law firms ask</h2>
+<div class="faq">
+<p><strong>Where does our data live, and who installs it?</strong><br>On one machine in your office, installed by your IT provider.</p>
+<p><strong>Can it handle scanned documents?</strong><br>Not yet — OCR is in development. Scanned pages are rejected and listed in the import report, not silently skipped.</p>
+<p><strong>Does it read our email?</strong><br>No. It only handles the files you point it at — that boundary is deliberate.</p>
+<p><strong>What if Havenkeep disappears?</strong><br>There is no remote kill switch. Your data stays in open formats, the index can be rebuilt, and updates are offline signed packages — the product keeps running.</p>
+<p><strong>Why are the answers short?</strong><br>Light uses a smaller local model. Answers are more concise than the Flagship edition, but finding and citing the passage works the same.</p>
+</div>
+<h2>Who's behind this</h2><p>Havenkeep is built by Clark Mason, an independent developer based in Beijing. I write by email with translation tools, so replies are written, not by phone.</p><p>Vendor due-diligence sheet available on request — email us for a copy.</p>
 <h2 id="library">Sample library — <span id="lib-count">9</span> documents</h2>
 <p>Tap any document to read it in full. The sample documents are fictional — starter data so you can try the demo right away.</p>
 <p id="lib-note" class="lib-note"></p>
 <div class="filter-chips" id="filter-chips" role="group" aria-label="Filter by document type"></div>
 <div id="doc-list"></div>
-<h2>For law firms — two more tools</h2>
-<p>Built on the same sample files above. Open one to try it.</p>
+<h2>Preview — what we're exploring for the Flagship edition (in development)</h2>
+<p>In development for the Flagship edition — try them here on the sample files.</p>
 <div class="spotlight"><h3>Compare versions</h3><p>See the two versions of the engagement letter side by side — what changed, and what the library knows about the old one.</p><p><span class="demo-tag">Demo — with the sample data</span></p><button type="button" class="spot-toggle" data-spotlight="compare">Show</button><div class="spot-body" id="spot-compare" hidden></div></div>
 <div class="spotlight"><h3>Deadlines &amp; dates</h3><p>Every date mentioned in the sample files — signings, filings, deadlines — in one list, with the passage it came from.</p><button type="button" class="spot-toggle" data-spotlight="dates">Show</button><div class="spot-body" id="spot-dates" hidden></div></div>
-<h2>What Havenkeep is</h2>
-<p>Ask your firm's case files a question. Every answer carries its source — one click takes you to the exact passage it came from. If the answer isn't in your files, it says so.</p>
-<ul>
-  <li><strong>Your files stay yours.</strong> The system runs on one machine inside your office. Files are indexed, never moved, modified, or deleted. Nothing ever leaves the building.</li>
-  <li><strong>Every answer is verifiable.</strong> Page-level citations, version recognition, and an audit log your firm owns.</li>
-  <li><strong>One price, not per seat.</strong> A fixed one-time licence per deployment — the whole firm uses it. $2,400 one-time per deployment. Flagship ($4,900) is waitlisted.</li>
-</ul>
-<h2>Who it's for</h2>
-<p>Small and mid-sized law firms — 10 to 50 people — whose case files live on their own machines or a local document system, and who want their own documents to answer back.</p>
 <div class="contact">
-<p>Havenkeep is currently in development. We are speaking with law firms and the IT providers who serve them.</p>
+<p>Email us — we reply by the next US business day.</p>
 <p>Contact: <a href="mailto:starsxxm@gmail.com">starsxxm@gmail.com</a></p>
+<p class="cross-nav">Also for: <strong>Law firms</strong> · <a href="/medical/">Medical practices</a> · <a href="/finance/">Accounting &amp; advisory firms</a></p>
+<p class="privacy-line">This page sets no cookies and runs no analytics.</p>
 </div>
 <!-- Tour markup MUST precede the script below: the script binds the tour
 buttons (Back/Next/Skip) at parse time, so they must already exist. When
@@ -155,7 +179,7 @@ no listeners were attached, and first-time visitors were trapped on step 1. -->
 var DOCS = [{"id": "L1", "title": "Engagement Letter — Meridian Logistics LLC", "type": "Engagement letter", "date": "March 4, 2025", "text": "This engagement letter confirms that Harbor & Lane LLP will represent Meridian Logistics LLC in the matter of the warehouse lease dispute with Northgate Industrial Park, filed in the Superior Court of Cook County, Illinois.\n\nScope. Our representation covers the lease dispute only, including settlement negotiations, motion practice, and trial preparation if settlement is not reached. It does not cover tax advice, employment matters, or any other dispute unless agreed in writing.\n\nVersion. This is version 2 of the engagement letter, signed by Dana Whitfield, Chief Operating Officer of Meridian Logistics LLC, on March 4, 2025. Version 1, dated February 18, 2025, was superseded and is not in effect.\n\nFees. Our hourly rates and the retainer are set out in the separate fee agreement dated March 4, 2025. We will send monthly invoices, payable within 30 days.\n\nCommunications. We will copy the client on all substantive correspondence and will not settle the matter without the client's written approval."}, {"id": "L2", "title": "Settlement Clause Memo — Meridian v. Northgate", "type": "Internal memo", "date": "April 22, 2025", "text": "Re: Settlement clause — Meridian Logistics LLC v. Northgate Industrial Park.\n\nThe settlement clause in the draft agreement promises the following: Northgate will pay Meridian Logistics LLC $180,000 in three installments — $60,000 on signing, $60,000 within 60 days, and $60,000 within 120 days. Late payment accrues interest at 1% per month.\n\nConfidentiality. Both parties agree not to disclose the settlement amount, except to tax advisors, insurers, and as required by law. A breach of confidentiality entitles the other party to seek injunctive relief.\n\nRelease. On final payment, Meridian releases Northgate from all claims arising from the warehouse lease through April 22, 2025. The release does not cover claims arising after that date.\n\nRecommendation. Do not accept the clause as drafted until the payment schedule is secured by a personal guarantee from Northgate's principal. The current draft has no security if Northgate defaults on the second or third installment."}, {"id": "L3", "title": "Mutual Non-Disclosure Agreement (Excerpt)", "type": "Agreement excerpt", "date": "January 15, 2025", "text": "Definition. \"Confidential Information\" means all non-public information disclosed by either party, including pricing, customer lists, product roadmaps, and the terms of this agreement.\n\nObligations. Each party will keep the other's Confidential Information strictly confidential, use it only for the purpose of evaluating a potential business relationship, and protect it with at least the same care it uses for its own confidential information.\n\nTerm. This agreement remains in effect for three years from the date of signing. Confidentiality obligations for trade secrets survive indefinitely.\n\nExclusions. Information is not confidential if it is or becomes public through no fault of the receiving party, was already known to the receiving party, or is independently developed without use of the disclosing party's information."}, {"id": "L4", "title": "Indemnity Cap Memo — Bluecrest Properties", "type": "Internal memo", "date": "May 9, 2025", "text": "Re: Indemnity cap — draft services agreement with Bluecrest Properties.\n\nThe draft caps each party's indemnity obligations at the total fees paid under the agreement in the twelve months before the claim arose. At current billing, that cap is approximately $48,000.\n\nCarve-outs. The cap does not apply to claims arising from willful misconduct, fraud, or a breach of confidentiality. Those claims are uncapped.\n\nOur position. The cap is acceptable for ordinary negligence, but we should resist any attempt to extend it to data-breach claims. A single breach could cost the client far more than $48,000.\n\nSearch note. The words \"indemnity cap\" appear in four documents in the Meridian and Bluecrest matter files, including the draft services agreement itself and the fee agreement."}, {"id": "L5", "title": "Fee Agreement — Meridian Logistics LLC", "type": "Fee agreement", "date": "March 4, 2025", "text": "Hourly rates. Partners bill at $425 per hour. Senior associates bill at $310 per hour. Associates bill at $225 per hour. Paralegals bill at $125 per hour.\n\nRetainer. The client will pay a retainer of $15,000 on signing. We will draw against the retainer monthly and will ask the client to replenish it when the balance falls below $5,000.\n\nExpenses. Filing fees, courier charges, and expert costs are billed at cost. Travel outside the Chicago area requires prior approval.\n\nBilling. Invoices are sent monthly and are due within 30 days. Unpaid balances over 60 days accrue interest at 0.75% per month."}, {"id": "L6", "title": "Client Intake Note — Meridian Logistics LLC", "type": "Intake note", "date": "February 10, 2025", "text": "New matter intake — Meridian Logistics LLC. Referred by Dana Whitfield, COO. Matter: warehouse lease dispute with Northgate Industrial Park.\n\nConflict check. Completed February 10, 2025. No conflicts found. Northgate Industrial Park is not a current or former client of the firm.\n\nUrgency. The landlord has given notice of termination effective March 31, 2025. We need to file a response before March 20, 2025.\n\nDocuments received. Lease agreement dated June 1, 2021; three rent demand letters; email chain with the property manager from January 2025."}, {"id": "L7", "title": "Discovery Checklist — Meridian v. Northgate", "type": "Checklist", "date": "June 2, 2025", "text": "Discovery checklist — Meridian Logistics LLC v. Northgate Industrial Park.\n\nRequests to produce. (1) The full lease file, including all amendments. (2) All rent payment records from 2021 to 2025. (3) All maintenance logs for the warehouse roof.\n\nDeadlines. Document production is due July 15, 2025. Interrogatory responses are due July 22, 2025. Depositions begin August 4, 2025.\n\nHolds. The client has been instructed to preserve all emails, messages, and records relating to the lease. Do not delete anything until the matter is closed."}, {"id": "L8", "title": "Demand Letter Draft — Northgate Industrial Park", "type": "Draft letter", "date": "February 24, 2025", "text": "Draft demand letter to Northgate Industrial Park, on behalf of Meridian Logistics LLC.\n\nOur client demands payment of $96,400 in unpaid rent credits and reimbursement of $22,150 in roof repair costs that were the landlord's responsibility under Section 8.2 of the lease.\n\nPayment is due within 30 days of receipt of this letter. If payment is not received, our client will file suit and seek the full amount plus interest, costs, and attorney's fees.\n\nThis draft has not been sent. It is awaiting partner review."}, {"id": "L9", "title": "Case Status Memo — Meridian v. Northgate", "type": "Status memo", "date": "August 18, 2025", "text": "Re: Case status — Meridian Logistics LLC v. Northgate Industrial Park.\n\nSettlement negotiations are ongoing. Northgate has offered $140,000; our client will accept $165,000. The gap is $25,000.\n\nHearing. A status hearing is set for September 9, 2025, at 10:00 a.m. in Courtroom 4B. Attendance is required.\n\nNext steps. Prepare the settlement term sheet by August 25, 2025. If no agreement is reached by September 1, begin trial preparation."}];
 var DEDUPE_OPEN_DOC = false;
 var DEMOTE_FIRST_PARA = false;
-var TOUR_STEPS = [{"target": "ask-form", "title": "Ask a question", "text": "Type a question about your case files. The demo answers with the exact passage it came from — nothing made up. Try: “What did we promise in the settlement clause?”"}, {"target": "library", "title": "Browse the sample library", "text": "These are sample case files — engagement letters, memos, an NDA, checklists. Starter data so you can try the demo right away."}, {"target": "filter-chips", "title": "Filter by type", "text": "Show only the kind of document you need — memos, letters, agreements or checklists."}, {"target": "uploader", "title": "Your own files", "text": "Drop in one of your own text files and ask it, right here in your browser. Nothing is uploaded — your files stay on your machine."}, {"target": "contact-cta", "title": "Email us", "text": "Like what you see? Tell us what you need — we reply within one business day. The product we deliver runs on your own machine, on all your files, with a local AI model — everything you see here, plus more. Need something specific? We build it to your requirements."}];
+var TOUR_STEPS = [{"target": "ask-form", "title": "Ask a question", "text": "Type a question about your case files. The demo answers with the exact passage it came from. Answers are taken from the passages shown — if we can't find support, we say so. Try: “What did we promise in the settlement clause?”"}, {"target": "library", "title": "Browse the sample library", "text": "These are sample case files — engagement letters, memos, an NDA, checklists. Starter data so you can try the demo right away."}, {"target": "filter-chips", "title": "Filter by type", "text": "Show only the kind of document you need — memos, letters, agreements or checklists."}, {"target": "uploader", "title": "Your own files", "text": "Drop in one of your own text files and ask it, right here in your browser. Nothing is uploaded — your files stay on your machine."}, {"target": "contact-cta", "title": "Email us", "text": "Like what you see? Tell us what you need — we reply by the next US business day. The product we deliver runs on your own machine, on all your files, with a local AI model. Missing something? Tell us — what firms ask for shapes what we build next."}];
 var SPOTLIGHTS = [{"key": "compare", "title": "Compare versions", "desc": "See the two versions of the engagement letter side by side — what changed, and what the library knows about the old one.", "demo": true}, {"key": "dates", "title": "Deadlines & dates", "desc": "Every date mentioned in the sample files — signings, filings, deadlines — in one list, with the passage it came from.", "demo": false}];
 var EXAMPLE_Q = "What did we promise in the settlement clause?";
 var PAGE_SLUG = "law";
@@ -648,6 +672,14 @@ if(typeof document!=="undefined" && document.getElementById("ask-form")){
   var tn=document.getElementById("tour-next"); if(tn) tn.addEventListener("click",function(){ showTourStep(tourIndex+1); });
   var ts=document.getElementById("tour-skip"); if(ts) ts.addEventListener("click",function(){ endTour(); });
   var ta=document.getElementById("tour-again"); if(ta) ta.addEventListener("click",function(){ startTour(); });
+  var cb=document.getElementById("copy-email");
+  if(cb) cb.addEventListener("click",function(){
+    var st=document.getElementById("copy-status");
+    function done(ok){ if(st) st.textContent=ok?"Copied.":"Copy failed — the address is starsxxm@gmail.com."; }
+    if(typeof navigator!=="undefined" && navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText("starsxxm@gmail.com").then(function(){ done(true); },function(){ done(false); });
+    } else done(false);
+  });
   maybeStartTour();
 }
 

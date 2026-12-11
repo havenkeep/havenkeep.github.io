@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Havenkeep for Finance Firms — A document Q&amp;A system that runs on your firm's own machine</title>
-<meta name="description" content="Try a working demo: ask the sample client-file library a question and get an answer with citations. Havenkeep runs entirely on your firm's own hardware. Nothing ever leaves your office.">
+<title>Havenkeep for Accounting &amp; Advisory Firms — A document Q&amp;A system that runs on your firm's own machine</title>
+<meta name="description" content="Try a working demo: ask the sample client-file library a question and get an answer with citations. Havenkeep runs entirely on your firm's own hardware. The software sends nothing out.">
 <style>
   body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1a1a1a; max-width: 640px; margin: 0 auto; padding: 64px 24px; line-height: 1.65; }
   h1 { font-size: 32px; margin: 0 0 8px; letter-spacing: -0.5px; }
@@ -79,28 +79,50 @@
   #tour-next { background: #1f5fa6; color: #fff; border: 0; }
   #tour-back { background: #fff; border: 1px solid #999; }
   #tour-skip { background: none; border: 0; color: #1f5fa6; text-decoration: underline; }
+  .price-block { background: #f4f8fc; border: 1px solid #c8d9ea; border-radius: 8px; padding: 16px 18px; margin: 20px 0 8px; }
+  .price-block h2 { margin-top: 0; }
+  .checked-block { background: #f4f8fc; border: 1px solid #c8d9ea; border-radius: 8px; padding: 12px 16px; margin: 16px 0 8px; font-size: 15px; }
+  .faq p { margin: 10px 0; }
+  .upload-warn { background: #fff4d6; border: 1px solid #e8c96a; border-radius: 8px; padding: 10px 12px; font-size: 15px; }
+  .copy-btn { background: #fff; border: 1px solid #1f5fa6; color: #1f5fa6; border-radius: 999px; padding: 4px 12px; cursor: pointer; font-size: 14px; font-family: inherit; margin-left: 6px; }
+  .cross-nav { font-size: 14px; color: #555; }
+  .privacy-line { font-size: 14px; color: #555; }
 </style>
 </head>
 <body>
 <h1>Havenkeep</h1>
 <p class="tagline">A document Q&amp;A system that runs on your firm's own machine.</p>
-<div class="banner"><strong>Online demo — sample library</strong>Every document on this page is fictional, written for demonstration only. The real Havenkeep indexes your firm's own files, on your firm's own machine — nothing here is your data, and nothing you type leaves this page.</div>
-<h2>Try it now — ask the sample library</h2>
-<p>Type a question. The demo searches the sample documents below — and any files you upload — and answers with citations. If the answer isn't in the files, it says so.</p>
+<div class="banner"><strong>Online demo — sample library</strong>Every document on this page is fictional, written for demonstration only. This is a simplified preview: the browser demo searches by keywords over the sample files and any text file you drop in. The real Havenkeep indexes your firm's own files, on your firm's own machine — nothing here is your data, and nothing you type leaves this page.</div>
+<h2>What Havenkeep is</h2>
+<p>Ask your firm's client files a question. Every answer carries its source — one click takes you to the exact passage it came from. If the answer isn't in your files, it says so.</p>
+<ul>
+  <li><strong>Your files stay yours.</strong> The system runs on one machine inside your office. Files are indexed, never moved, modified, or deleted. The software sends nothing out. Your own firewall enforces it, and you can verify that in your own logs.</li>
+  <li><strong>Every answer is verifiable.</strong> Every answer links to the passage it came from (page or clause). An audit log your firm owns.</li>
+</ul>
+<div class="checked-block"><p><strong>Checked, not claimed.</strong> Lab checks on the real product (November 2026): 142/142 matter-permission checks passed; 61/61 permission tests passed; the same question asked twice gets a byte-identical answer; a question with no answer in the files gets the same refusal sentence every time.</p></div>
+<h2>Who it's for</h2>
+<p>Small accounting and financial advisory firms — 10 to 50 people — whose client files live on their own machines or a local document system, and who want their own documents to answer back.</p>
+
+<div class="price-block" id="price"><h2>Price &amp; status</h2><p><strong>$2,400 one-time per deployment.</strong> Flagship ($4,900) is waitlisted.</p><p>One-time licence, per deployment. Runs on a standard office server (hardware not included — we'll give you the spec; your IT provider installs it). Optional support &amp; update plan $480/yr after year 1. Light uses a smaller local model: answers are more concise and less polished than the Flagship edition, but finding and citing the passage works the same.</p><p>Light is built and tested in our lab. We're now inviting a small number of pilot firms, usually through their IT provider. Interested? Email us.</p></div>
+<h2>Try a simplified preview — ask the sample library</h2>
+<p>Type a question. This is a simplified preview of the real product: the demo searches by keywords over the sample documents below — and any files you upload — and answers with citations. If the answer isn't in the files, it says so.</p>
 <form id="ask-form" action="#" onsubmit="return false;">
 <div class="askbox"><textarea id="ask-input" rows="2" placeholder="Ask about the sample files&hellip;" aria-label="Ask a question"></textarea><button type="submit">Ask</button></div>
 </form>
 <div class="chips">
-    <button type="button" class="chip" data-q="What did the auditor flag in last year's review?">What did the auditor flag in last year's review?</button>
+    <button type="button" class="chip" data-q="What does the tax engagement cover?">What does the tax engagement cover?</button>
     <button type="button" class="chip" data-q="What is the monthly bookkeeping fee?">What is the monthly bookkeeping fee?</button>
     <button type="button" class="chip" data-q="What documents do we need for year-end?">What documents do we need for year-end?</button>
-    <button type="button" class="chip" data-q="What is the scope of the tax engagement?">What is the scope of the tax engagement?</button>
+    <button type="button" class="chip" data-q="What does the audit support engagement cover?">What does the audit support engagement cover?</button>
 </div>
-<div class="answer" id="answer" aria-live="polite"><p>Ask a question above, or tap an example. Answers come only from the sample documents below and any files you upload — nothing is made up.</p></div>
+<div class="answer" id="answer" aria-live="polite"><p>Ask a question above, or tap an example. Answers are taken from the passages shown. If we can't find support, we say so — and you can check every answer against its source.</p></div>
 <div class="uploader" id="uploader">
 <h2>Try it with your own file</h2>
 <p>Upload a plain-text file (.txt, .md or .csv — up to 5 files, 1 MB each) and ask the demo about it. This page is a working browser demo: it searches by keywords over the sample library plus your files. <strong>Your files stay in your browser — nothing is uploaded.</strong></p>
 <p class="upload-note">Text files for this demo — PDFs and other formats are not supported here.</p>
+<p class="upload-warn"><strong>Please don't upload confidential client files to a demo page. Use test or non-sensitive text.</strong></p>
+<p class="upload-note">PDF and Word files are supported in the real product; this demo takes plain text only.</p>
+<p class="upload-note">This page makes no network requests with your text — check your browser's network tab.</p>
 <label class="upload-area" for="file-input">Choose text files to add<span class="upload-hint">.txt, .md, .csv · max 5 files · 1 MB each</span></label>
 <input type="file" id="file-input" accept=".txt,.md,.csv" multiple hidden>
 <p id="upload-status" aria-live="polite"></p>
@@ -109,35 +131,37 @@
 <h2>Features — try them</h2>
 <p>Everything below runs on this page. Tap a card to try it.</p>
 <div class="features">
-  <button type="button" class="feature-card" data-feature="ask"><strong>Ask your files</strong><span>e.g. “What did the auditor flag in last year's review?” — answered with the passage it came from.</span></button>
+  <button type="button" class="feature-card" data-feature="ask"><strong>Ask your files</strong><span>e.g. “What does the tax engagement cover?” — answered with the passage it came from.</span></button>
   <button type="button" class="feature-card" data-feature="browse"><strong>Browse the library</strong><span>Read the sample client files — engagement letters, audit memos, fee agreements, checklists.</span></button>
   <button type="button" class="feature-card" data-feature="filter"><strong>Filter by category</strong><span>Show only engagement letters, memos, checklists or notes.</span></button>
   <button type="button" class="feature-card" data-feature="upload"><strong>Upload your own files</strong><span>Add your own client files (.txt, .md, .csv) and ask about them — in this browser only.</span></button>
 </div>
 <p><button type="button" class="tour-again" id="tour-again">Take the tour again</button></p>
-<div class="contact-cta" id="contact-cta"><a class="cta-button" href="mailto:starsxxm@gmail.com">Email us</a><p>Email us to talk about your firm's files — we reply within one business day.</p></div>
-<div class="demo-note"><p><strong>About this page.</strong> What you are using here is the browser demo — it works on the sample files and any text file you drop in, right here in your browser. The product we deliver runs on your own machine, on all your files, with a local AI model. It includes everything you see here, plus more. Need something specific? We build custom features to your requirements — tell us by email (the Email us button above).</p></div>
+<div class="contact-cta" id="contact-cta"><a class="cta-button" href="mailto:starsxxm@gmail.com?subject=Havenkeep%20%E2%80%94%20accounting%20firm%20question&body=How%20our%20firm%20finds%20files%20today%3A%20">Get the recorded demo of the real product (2:22) — reply with one line about how your firm finds files today</a><p>Or write to us directly: <a href="mailto:starsxxm@gmail.com">starsxxm@gmail.com</a> <button type="button" class="copy-btn" id="copy-email">Copy</button> <span id="copy-status" aria-live="polite"></span></p><p>We reply by the next US business day.</p><p>Are you the firm's IT provider? Email us — we have a partner program.</p></div>
+<div class="demo-note"><p><strong>About this page.</strong> The browser demo is a simplified preview. The Light edition delivers cited Q&amp;A, per-person permissions and an audit log. The tools in the 'Previews' section are in development. Missing something? Tell us — what firms ask for shapes what we build next.</p></div>
+<h2>Questions accounting firms ask</h2>
+<div class="faq">
+<p><strong>Where does our data live, and who installs it?</strong><br>On one machine in your office, installed by your IT provider.</p>
+<p><strong>Can it handle scanned documents?</strong><br>Not yet — OCR is in development. Scanned pages are rejected and listed in the import report, not silently skipped.</p>
+<p><strong>Does it read our email?</strong><br>No. It only handles the files you point it at — that boundary is deliberate.</p>
+<p><strong>What if Havenkeep disappears?</strong><br>There is no remote kill switch. Your data stays in open formats, the index can be rebuilt, and updates are offline signed packages — the product keeps running.</p>
+<p><strong>Why are the answers short?</strong><br>Light uses a smaller local model. Answers are more concise than the Flagship edition, but finding and citing the passage works the same.</p>
+</div>
+<h2>Who's behind this</h2><p>Havenkeep is built by Clark Mason, an independent developer based in Beijing. I write by email with translation tools, so replies are written, not by phone.</p><p>Vendor due-diligence sheet available on request — email us for a copy.</p>
 <h2 id="library">Sample library — <span id="lib-count">9</span> documents</h2>
 <p>Tap any document to read it in full. The sample documents are fictional — starter data so you can try the demo right away.</p>
 <p id="lib-note" class="lib-note"></p>
 <div class="filter-chips" id="filter-chips" role="group" aria-label="Filter by document type"></div>
 <div id="doc-list"></div>
-<h2>For finance firms — two more tools</h2>
-<p>Built on the same sample files above. Open one to try it.</p>
+<h2>Preview — what we're exploring for the Flagship edition (in development)</h2>
+<p>In development for the Flagship edition — try them here on the sample files.</p>
 <div class="spotlight"><h3>Numbers at a glance</h3><p>Every dollar figure in the sample files, with the sentence it came from.</p><button type="button" class="spot-toggle" data-spotlight="numbers">Show</button><div class="spot-body" id="spot-numbers" hidden></div></div>
-<div class="spotlight"><h3>Audit flags</h3><p>What the auditor found, from the audit memo — in one list.</p><button type="button" class="spot-toggle" data-spotlight="audit">Show</button><div class="spot-body" id="spot-audit" hidden></div></div>
-<h2>What Havenkeep is</h2>
-<p>Ask your firm's client files a question. Every answer carries its source — one click takes you to the exact passage it came from. If the answer isn't in your files, it says so.</p>
-<ul>
-  <li><strong>Your files stay yours.</strong> The system runs on one machine inside your office. Files are indexed, never moved, modified, or deleted. Nothing ever leaves the building.</li>
-  <li><strong>Every answer is verifiable.</strong> Page-level citations, version recognition, and an audit log your firm owns.</li>
-  <li><strong>One price, not per seat.</strong> A fixed one-time licence per deployment — the whole firm uses it. $2,400 one-time per deployment. Flagship ($4,900) is waitlisted.</li>
-</ul>
-<h2>Who it's for</h2>
-<p>Small accounting and financial advisory firms — 10 to 50 people — whose client files live on their own machines or a local document system, and who want their own documents to answer back.</p>
+<div class="spotlight"><h3>Auditor findings to fix</h3><p>What the external auditor flagged for this client, and the adjustment — from the review memo.</p><button type="button" class="spot-toggle" data-spotlight="audit">Show</button><div class="spot-body" id="spot-audit" hidden></div></div>
 <div class="contact">
-<p>Havenkeep is currently in development. We are speaking with accounting and advisory firms and the IT providers who serve them.</p>
+<p>Email us — we reply by the next US business day.</p>
 <p>Contact: <a href="mailto:starsxxm@gmail.com">starsxxm@gmail.com</a></p>
+<p class="cross-nav">Also for: <a href="/law/">Law firms</a> · <a href="/medical/">Medical practices</a> · <strong>Accounting &amp; advisory firms</strong></p>
+<p class="privacy-line">This page sets no cookies and runs no analytics.</p>
 </div>
 <!-- Tour markup MUST precede the script below: the script binds the tour
 buttons (Back/Next/Skip) at parse time, so they must already exist. When
@@ -155,9 +179,9 @@ no listeners were attached, and first-time visitors were trapped on step 1. -->
 var DOCS = [{"id": "F1", "title": "Tax Engagement Letter — Bluebird Retail Inc.", "type": "Engagement letter", "date": "January 20, 2025", "text": "This engagement letter confirms that Summit Advisory Group will prepare the 2024 federal and state tax returns for Bluebird Retail Inc.\n\nScope. Preparation of the corporate income tax return, including all required schedules, and the state return for Illinois. This engagement does not include an audit, a review, or any representation before the tax authorities unless separately agreed.\n\nClient responsibilities. The client will provide all source documents by February 28, 2025, including sales records, expense receipts, payroll reports, and bank statements.\n\nFiling. Returns will be filed electronically. The filing deadline is April 15, 2025. If documents arrive late, we will file an extension."}, {"id": "F2", "title": "Audit Review Memo — Bluebird Retail Inc. FY2024", "type": "Review memo", "date": "November 14, 2024", "text": "Re: Auditor's findings — Bluebird Retail Inc., fiscal year 2024 review.\n\nThe auditor flagged revenue recognition on two large orders, totaling $84,000, recorded in December 2024 before the goods were shipped. Under the firm's revenue policy, that revenue belongs in January 2025.\n\nAdjustment. Move $84,000 of revenue from December 2024 to January 2025. This reduces 2024 revenue and increases 2025 revenue by the same amount.\n\nRecommendation. Add a month-end checklist step: no order is recorded as revenue until the shipping confirmation is attached to the invoice."}, {"id": "F3", "title": "Fee Agreement — Bookkeeping, Bluebird Retail Inc.", "type": "Fee agreement", "date": "February 3, 2025", "text": "Monthly bookkeeping fee. Bluebird Retail Inc. will pay Summit Advisory Group $1,850 per month for bookkeeping services, billed on the first of each month.\n\nIncluded. Bank reconciliation, accounts payable and receivable tracking, monthly financial statements, and payroll processing for up to 12 employees.\n\nNot included. Tax return preparation, audit support, and financial planning are billed separately at $210 per hour.\n\nTerm. This agreement runs for twelve months from February 1, 2025, and renews automatically unless either party gives 30 days' written notice."}, {"id": "F4", "title": "Client File Note — Quarterly Review Q3 2024", "type": "File note", "date": "October 7, 2024", "text": "Quarterly review note — Bluebird Retail Inc., Q3 2024.\n\nRevenue was $412,000 for the quarter, up 8% from Q2. Gross margin held at 34%.\n\nConcern. Inventory is $61,000 higher than the same quarter last year. Two slow-moving product lines account for most of the increase.\n\nAction. The client will review the two slow-moving lines before the year-end stock count and consider a clearance sale in November."}, {"id": "F5", "title": "Year-End Checklist — 2024 Close", "type": "Checklist", "date": "December 2, 2024", "text": "Year-end checklist — documents needed from Bluebird Retail Inc. for the 2024 close.\n\nRequired. (1) December bank statements for all accounts. (2) Year-end inventory count, signed by the warehouse manager. (3) All unpaid invoices and unrecorded bills. (4) Payroll reports for the full year.\n\nDeadline. All documents are due by January 15, 2025, so the books can close before tax preparation begins.\n\nMissing items will delay the tax return. If the inventory count is late, the return may need an extension."}, {"id": "F6", "title": "Payroll Tax Memo — Q1 2025", "type": "Memo", "date": "April 11, 2025", "text": "Re: Payroll tax filing — Bluebird Retail Inc., Q1 2025.\n\nFederal payroll tax deposits were made on time for all three months of Q1 2025. The quarterly return, Form 941, was filed on April 10, 2025.\n\nState filing. The Illinois withholding return was filed on April 8, 2025. No penalties were assessed.\n\nReminder. The Q2 deposit schedule changes in June. The client should confirm the new deposit dates with the payroll provider before June 1."}, {"id": "F7", "title": "Cash Flow Advisory Memo — Q4 2024", "type": "Advisory memo", "date": "September 19, 2024", "text": "Re: Cash flow forecast — Bluebird Retail Inc., Q4 2024.\n\nForecast. Cash is expected to fall to $38,000 by the end of November, before recovering to $72,000 in December on holiday sales.\n\nRisk. If November sales come in 10% below forecast, cash could drop to $21,000, which is below the firm's $25,000 operating minimum.\n\nRecommendation. Delay the $18,000 equipment purchase until December, and draw on the $50,000 line of credit only if cash falls below $30,000."}, {"id": "F8", "title": "Engagement Letter — Audit Support FY2024", "type": "Engagement letter", "date": "August 5, 2024", "text": "This engagement letter confirms that Summit Advisory Group will support Bluebird Retail Inc. during its external audit for fiscal year 2024.\n\nScope. Preparing audit schedules, responding to auditor requests, and attending the opening and closing meetings with the auditor.\n\nThis engagement does not include preparing the financial statements themselves. The client remains responsible for the statements.\n\nFees. Audit support is billed at $210 per hour, with a cap of $9,500 for the full engagement unless the scope changes in writing."}, {"id": "F9", "title": "Client Onboarding Note — Bluebird Retail Inc.", "type": "Onboarding note", "date": "July 22, 2024", "text": "Onboarding note — Bluebird Retail Inc. New client of Summit Advisory Group.\n\nServices starting August 1, 2024: monthly bookkeeping and quarterly advisory reviews. Tax preparation to start in January 2025.\n\nSystems. The client uses QuickBooks Online. Access was granted on July 22, 2024. Bank feeds are connected for two accounts.\n\nContact. Primary contact is the owner's office manager. All document requests go through her."}];
 var DEDUPE_OPEN_DOC = true;
 var DEMOTE_FIRST_PARA = false;
-var TOUR_STEPS = [{"target": "ask-form", "title": "Ask a question", "text": "Type a question about your firm's client files. The demo answers with the exact passage it came from — nothing made up. Try: “What did the auditor flag in last year's review?”"}, {"target": "library", "title": "Browse the sample library", "text": "These are sample client files — engagement letters, audit memos, fee agreements, checklists. Starter data so you can try the demo right away."}, {"target": "filter-chips", "title": "Filter by type", "text": "Show only the kind of file you need — engagement letters, memos, checklists or notes."}, {"target": "uploader", "title": "Your own files", "text": "Drop in one of your own client files and ask it, right here in your browser. Nothing is uploaded — your files stay on your machine."}, {"target": "contact-cta", "title": "Email us", "text": "Like what you see? Tell us what you need — we reply within one business day. The product we deliver runs on your own machine, on all your files, with a local AI model — everything you see here, plus more. Need something specific? We build it to your requirements."}];
-var SPOTLIGHTS = [{"key": "numbers", "title": "Numbers at a glance", "desc": "Every dollar figure in the sample files, with the sentence it came from.", "demo": false}, {"key": "audit", "title": "Audit flags", "desc": "What the auditor found, from the audit memo — in one list.", "demo": false}];
-var EXAMPLE_Q = "What did the auditor flag in last year's review?";
+var TOUR_STEPS = [{"target": "ask-form", "title": "Ask a question", "text": "Type a question about your firm's client files. The demo answers with the exact passage it came from. Answers are taken from the passages shown — if we can't find support, we say so. Try: “What does the tax engagement cover?”"}, {"target": "library", "title": "Browse the sample library", "text": "These are sample client files — engagement letters, audit memos, fee agreements, checklists. Starter data so you can try the demo right away."}, {"target": "filter-chips", "title": "Filter by type", "text": "Show only the kind of file you need — engagement letters, memos, checklists or notes."}, {"target": "uploader", "title": "Your own files", "text": "Drop in one of your own client files and ask it, right here in your browser. Nothing is uploaded — your files stay on your machine."}, {"target": "contact-cta", "title": "Email us", "text": "Like what you see? Tell us what you need — we reply by the next US business day. The product we deliver runs on your own machine, on all your files, with a local AI model. Missing something? Tell us — what firms ask for shapes what we build next."}];
+var SPOTLIGHTS = [{"key": "numbers", "title": "Numbers at a glance", "desc": "Every dollar figure in the sample files, with the sentence it came from.", "demo": false}, {"key": "audit", "title": "Auditor findings to fix", "desc": "What the external auditor flagged for this client, and the adjustment — from the review memo.", "demo": false}];
+var EXAMPLE_Q = "What does the tax engagement cover?";
 var PAGE_SLUG = "finance";
 
 
@@ -648,6 +672,14 @@ if(typeof document!=="undefined" && document.getElementById("ask-form")){
   var tn=document.getElementById("tour-next"); if(tn) tn.addEventListener("click",function(){ showTourStep(tourIndex+1); });
   var ts=document.getElementById("tour-skip"); if(ts) ts.addEventListener("click",function(){ endTour(); });
   var ta=document.getElementById("tour-again"); if(ta) ta.addEventListener("click",function(){ startTour(); });
+  var cb=document.getElementById("copy-email");
+  if(cb) cb.addEventListener("click",function(){
+    var st=document.getElementById("copy-status");
+    function done(ok){ if(st) st.textContent=ok?"Copied.":"Copy failed — the address is starsxxm@gmail.com."; }
+    if(typeof navigator!=="undefined" && navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText("starsxxm@gmail.com").then(function(){ done(true); },function(){ done(false); });
+    } else done(false);
+  });
   maybeStartTour();
 }
 
