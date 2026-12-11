@@ -103,7 +103,7 @@
 <h2>Who it's for</h2>
 <p>Small accounting and financial advisory firms — 10 to 50 people — whose client files live on their own machines or a local document system, and who want their own documents to answer back.</p>
 
-<div class="price-block" id="price"><h2>Price &amp; status</h2><p><strong>$2,400 one-time per deployment.</strong> Flagship ($4,900) is waitlisted.</p><p>One-time licence, per deployment. Runs on a standard office server (hardware not included — we'll give you the spec; your IT provider installs it). Optional support &amp; update plan $480/yr after year 1. Light uses a smaller local model: answers are more concise and less polished than the Flagship edition, but finding and citing the passage works the same.</p><p>Light is built and tested in our lab. We're now inviting a small number of pilot firms, usually through their IT provider. Interested? Email us.</p></div>
+<div class="price-block" id="price"><h2>Price &amp; status</h2><p><strong>$2,400 one-time per deployment.</strong> Flagship ($4,900) is waitlisted.</p><p>One-time licence, per deployment. Runs on a standard office server (hardware not included — we'll give you the spec; your IT provider installs it). Optional support &amp; update plan $480/yr after year 1. Light uses a smaller 8B local model: answers are more concise and less polished than the Flagship edition, but finding and citing the passage works the same.</p><p>Light is built and tested in our lab. We're now inviting a small number of pilot firms, usually through their IT provider. Interested? Email us.</p></div>
 <h2>Try a simplified preview — ask the sample library</h2>
 <p>Type a question. This is a simplified preview of the real product: the demo searches by keywords over the sample documents below — and any files you upload — and answers with citations. If the answer isn't in the files, it says so.</p>
 <form id="ask-form" action="#" onsubmit="return false;">
@@ -137,7 +137,7 @@
   <button type="button" class="feature-card" data-feature="upload"><strong>Upload your own files</strong><span>Add your own client files (.txt, .md, .csv) and ask about them — in this browser only.</span></button>
 </div>
 <p><button type="button" class="tour-again" id="tour-again">Take the tour again</button></p>
-<div class="contact-cta" id="contact-cta"><a class="cta-button" href="mailto:starsxxm@gmail.com?subject=Havenkeep%20%E2%80%94%20accounting%20firm%20question&body=How%20our%20firm%20finds%20files%20today%3A%20">Get the recorded demo of the real product (2:22) — reply with one line about how your firm finds files today</a><p>Or write to us directly: <a href="mailto:starsxxm@gmail.com">starsxxm@gmail.com</a> <button type="button" class="copy-btn" id="copy-email">Copy</button> <span id="copy-status" aria-live="polite"></span></p><p>We reply by the next US business day.</p><p>Are you the firm's IT provider? Email us — we have a partner program.</p></div>
+<div class="contact-cta" id="contact-cta"><a class="cta-button" href="mailto:starsxxm@gmail.com?subject=Havenkeep%20%E2%80%94%20accounting%20firm%20question&body=How%20our%20firm%20finds%20files%20today%3A%20">Get the recorded demo of the real product (2:22) — reply with one line about how your firm finds files today</a><p>Or write to us directly: <a href="mailto:starsxxm@gmail.com?subject=Havenkeep%20%E2%80%94%20accounting%20firm%20question&body=How%20our%20firm%20finds%20files%20today%3A%20">starsxxm@gmail.com</a> <button type="button" class="copy-btn" id="copy-email">Copy</button> <span id="copy-status" aria-live="polite"></span></p><p>We reply by the next US business day.</p><p>Are you the firm's IT provider? Email us — we have a partner program.</p></div>
 <div class="demo-note"><p><strong>About this page.</strong> The browser demo is a simplified preview. The Light edition delivers cited Q&amp;A, per-person permissions and an audit log. The tools in the 'Previews' section are in development. Missing something? Tell us — what firms ask for shapes what we build next.</p></div>
 <h2>Questions accounting firms ask</h2>
 <div class="faq">
@@ -187,7 +187,8 @@ var PAGE_SLUG = "finance";
 
 var STOPWORDS = {};
 "a an the and or of to in on for with by at from as is are was were be been it its this that these those we our you your they he she his her not no do does did can could will would should what which who whom when where how much many i me my".split(" ").forEach(function(w){ STOPWORDS[w]=1; });
-var SYNONYMS = {lab:["laboratory"], doctor:["physician"], attorney:["lawyer"], lawyer:["attorney"], bill:["fee"], price:["fee"], cost:["fee"], payment:["fee"]};
+var SYNONYMS = {lab:["laboratory"], doctor:["physician"], attorney:["lawyer"], lawyer:["attorney"], bill:["fee"], price:["fee"], cost:["fee"], payment:["fee"], owe:["pay"], money:["payment"]};
+var IRREGULAR_STEMS = {ow:"owe", owed:"owe", owing:"owe", move:"mov", paid:"pay"};
 function stem(w){
   if(w.length>4 && w.slice(-3)==="ies") w=w.slice(0,-3)+"y";
   if(w.length>5 && w.slice(-3)==="ing") w=w.slice(0,-3);
@@ -197,6 +198,7 @@ function stem(w){
   if(w.length>4 && w.slice(-2)==="al") w=w.slice(0,-2);
   var n=w.length;
   if(n>2 && w[n-1]===w[n-2] && "aeiou".indexOf(w[n-1])<0) w=w.slice(0,-1);
+  if(IRREGULAR_STEMS[w]) w=IRREGULAR_STEMS[w];
   return w;
 }
 function tokenize(s){ return (s||"").toLowerCase().match(/[a-z0-9]+/g)||[]; }
@@ -210,6 +212,49 @@ function queryTerms(q){
     (SYNONYMS[t]||[]).forEach(function(s){ s=stem(s); if(!seen[s]){seen[s]=1;out.push(s);} });
   });
   return out;
+}
+// Core (pre-synonym) terms, for the relevance gate below.
+function coreTerms(q){
+  var out=[], seen={};
+  tokenize(q).forEach(function(raw){
+    if(STOPWORDS[raw]) return;
+    var t=stem(raw);
+    if(t.length<2||STOPWORDS[t]) return;
+    if(!seen[t]){seen[t]=1;out.push(t);}
+  });
+  return out;
+}
+// --- relevance gate (2026-12-12): the demo promises it never guesses, so
+// the engine must refuse when the shown passages do not actually answer
+// the question. Three checks, all cheap and explainable:
+//  1. At least one question term must appear in the passages shown.
+//  2. Every question term must be a concept the library contains at all
+//     (df > 0, counting synonyms) — unless it is a generic modifier or
+//     light verb that never carries the question's topic ("key", "limit",
+//     "last", "cover", "remind", "say", "get", ...). A question about
+//     "profit", "weather" or a clinic's "revenue" fails here: the sample
+//     library holds no such concept, so any match is a coincidence.
+//  3. A question about the owner's own finances (the firm's revenue /
+//     profit / cash, the practice's revenue, ...) cannot be answered from
+//     a sample library of CLIENT files, so it refuses — unless the
+//     question is about a documented rule ("revenue policy"), which the
+//     library does state, or the top document is one the visitor uploaded
+//     themselves (their own file may well contain the answer).
+var GENERIC_WORDS = {};
+"key main important general specific particular total overall basic common usual normal regular different various certain exact actual real current recent latest last next previous first second third new old full complete short long big small high low good bad right wrong same other another every each any all both one two three why whose whether say show list tell mean give ask look check remind cover include contain happen work take put set get make help need want use find know think see hear limit problem issue matter thing stuff something anything everything detail details info information question answer way kind type sort part side end start beginning today yesterday tomorrow now here there please thanks hello hi about per plus minus vs versus etc eg ie".split(" ").forEach(function(w){ GENERIC_WORDS[stem(w)]=1; });
+var OWNER_WORDS = ["firm","firms","practice","practices","clinic","clinics","company","companies","office","business","our","your"];
+var METRIC_WORDS = ["revenue","profit","profits","income","earnings","salary","salaries","wage","wages","headcount","employees","employee","staff","cash","turnover","margin","valuation","worth"];
+var METRIC_CARVEOUT = ["policy","procedure","rules","checklist","agreement","contract","process"];
+function termCovered(t){
+  if((df[t]||0)>0) return true;
+  var syns=SYNONYMS[t]||[];
+  for(var i=0;i<syns.length;i++){ if((df[stem(syns[i])]||0)>0) return true; }
+  return false;
+}
+function hasWord(q, words){
+  var toks=tokenize(q);
+  for(var i=0;i<toks.length;i++){ if(words.indexOf(toks[i])>=0) return true; }
+  return false;
 }
 var N, docTF, docLen, df, avgdl, titleTF;
 function rebuildIndex(){
@@ -276,6 +321,19 @@ function searchKB(q){
     paras.splice(1,0,h0);
   }
   var top=paras.slice(0,2);
+  // --- relevance gate (2026-12-12; see the GENERIC_WORDS comment above) ---
+  var shownToks={};
+  top.forEach(function(p){ tokenize(p.text).map(stem).forEach(function(t){ shownToks[t]=1; }); });
+  var matchedShown=0;
+  qterms.forEach(function(t){ if(shownToks[t]) matchedShown++; });
+  if(!matchedShown) return {found:false, reason:"nomatch"};
+  var core=coreTerms(q);
+  for(var gi=0; gi<core.length; gi++){
+    if(!GENERIC_WORDS[core[gi]] && !termCovered(core[gi])) return {found:false, reason:"nomatch"};
+  }
+  if(!topDoc.user && hasWord(q, OWNER_WORDS) && hasWord(q, METRIC_WORDS) && !hasWord(q, METRIC_CARVEOUT)){
+    return {found:false, reason:"nomatch"};
+  }
   var others=scored.slice(1,5).map(function(x){ return x.doc; });
   return {found:true, query:q, passages:top, others:others};
 }
