@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Havenkeep for Medical Practices — A document Q&amp;A system that runs on your practice&#39;s own machine</title>
-<meta name="description" content="Havenkeep is a document question-answering system that runs entirely on your practice's own hardware. Ask your practice's records; every answer carries its source. Nothing ever leaves your office.">
+<title>Havenkeep for Medical Practices — A document Q&amp;A system that runs on your practice's own machine</title>
+<meta name="description" content="Try a working demo: ask the sample records library a question and get an answer with citations. Havenkeep runs entirely on your practice's own hardware. Nothing ever leaves your office.">
 <style>
   body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1a1a1a; max-width: 640px; margin: 0 auto; padding: 64px 24px; line-height: 1.65; }
   h1 { font-size: 32px; margin: 0 0 8px; letter-spacing: -0.5px; }
@@ -14,28 +14,202 @@
   li { margin-bottom: 8px; }
   .contact { margin-top: 40px; padding-top: 24px; border-top: 1px solid #ddd; color: #555; font-size: 15px; }
   a { color: #1f5fa6; }
+  .banner { background: #fff4d6; border: 1px solid #e8c96a; padding: 12px 16px; border-radius: 8px; font-size: 15px; margin: 0 0 28px; }
+  .banner strong { display: block; margin-bottom: 4px; }
+  .askbox { display: flex; gap: 8px; margin: 12px 0; }
+  .askbox input { flex: 1; font-size: 16px; padding: 12px; border: 1px solid #999; border-radius: 8px; min-width: 0; }
+  .askbox button { font-size: 16px; padding: 12px 20px; background: #1f5fa6; color: #fff; border: 0; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+  .chip { font-size: 14px; padding: 8px 12px; border: 1px solid #1f5fa6; color: #1f5fa6; background: #fff; border-radius: 999px; cursor: pointer; text-align: left; line-height: 1.4; }
+  .answer { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin: 16px 0 8px; background: #fafafa; }
+  .answer blockquote { margin: 8px 0; padding-left: 12px; border-left: 3px solid #1f5fa6; }
+  .cite { font-size: 14px; color: #555; }
+  .ans-label { font-size: 13px; text-transform: uppercase; letter-spacing: .5px; color: #666; margin: 12px 0 4px; }
+  .doc { border: 1px solid #ddd; border-radius: 8px; margin-bottom: 8px; overflow: hidden; }
+  .doc-head { width: 100%; text-align: left; background: #fff; border: 0; padding: 12px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; font-family: inherit; }
+  .doc-title { font-weight: 600; font-size: 16px; color: #1a1a1a; }
+  .doc-meta { font-size: 13px; color: #666; }
+  .doc-body { padding: 0 14px 14px; border-top: 1px solid #eee; font-size: 15px; }
+  mark { background: #ffe58a; }
+  .open-doc { background: none; border: 0; color: #1f5fa6; cursor: pointer; text-decoration: underline; font-size: 14px; padding: 0; font-family: inherit; }
+  @media (max-width: 560px) { body { padding: 32px 16px; } h1 { font-size: 26px; } .askbox { flex-direction: column; } .askbox button { width: 100%; } }
 </style>
 </head>
 <body>
 <h1>Havenkeep</h1>
-<p class="tagline">A document Q&amp;A system that runs on your practice&#39;s own machine.</p>
-<p>Ask your practice&#39;s records a question. Every answer carries its source — one click takes you to the exact passage it came from. If the answer isn&#39;t in your records, it says so.</p>
+<p class="tagline">A document Q&amp;A system that runs on your practice's own machine.</p>
+<div class="banner"><strong>Online demo — sample library</strong>Every document on this page is fictional, written for demonstration only. The real Havenkeep indexes your practice's own files, on your practice's own machine — nothing here is your data, and nothing you type leaves this page.</div>
+<h2>Try it now — ask the sample library</h2>
+<p>Type a question. The demo searches the sample documents below and answers with citations. If the answer isn't in the sample files, it says so.</p>
+<form id="ask-form" action="#" onsubmit="return false;">
+<div class="askbox"><input id="ask-input" type="text" placeholder="Ask about the sample files&hellip;" autocomplete="off" aria-label="Ask a question"><button type="submit">Ask</button></div>
+</form>
+<div class="chips">
+    <button type="button" class="chip" data-q="What is the care plan for hypertension?">What is the care plan for hypertension?</button>
+    <button type="button" class="chip" data-q="Why was the patient referred to cardiology?">Why was the patient referred to cardiology?</button>
+    <button type="button" class="chip" data-q="What did the last lab results show?">What did the last lab results show?</button>
+    <button type="button" class="chip" data-q="What does the consent form cover before the procedure?">What does the consent form cover before the procedure?</button>
+</div>
+<div class="answer" id="answer" aria-live="polite"><p>Ask a question above, or tap an example. Answers come only from the sample documents below — nothing is made up.</p></div>
+<h2>Sample library — 9 fictional documents</h2>
+<p>Tap any document to read it in full.</p>
+<div id="doc-list"></div>
+<h2>What Havenkeep is</h2>
+<p>Ask your practice's records a question. Every answer carries its source — one click takes you to the exact passage it came from. If the answer isn't in your files, it says so.</p>
 <ul>
-  <li><strong>Your files stay yours.</strong> The system runs on one machine inside your office. Files are indexed, never moved, modified, or deleted. Nothing ever leaves the building.</li>
+  <li><strong>Your files stay yours.</strong> The system runs on one machine inside your practice. Files are indexed, never moved, modified, or deleted. Nothing ever leaves the building.</li>
   <li><strong>Every answer is verifiable.</strong> Page-level citations, version recognition, and an audit log your practice owns.</li>
   <li><strong>One price, not per seat.</strong> A fixed one-time licence per deployment — the whole practice uses it.</li>
 </ul>
-<h2>What practices ask it</h2>
-<ul>
-  <li>&ldquo;What did the specialist recommend in the referral letter?&rdquo;</li>
-  <li>&ldquo;What changed in the care plan after the March visit?&rdquo;</li>
-  <li>&ldquo;Find the consent form signed before the procedure.&rdquo;</li>
-</ul>
-<h2>Who it&#39;s for</h2>
+<h2>Who it's for</h2>
 <p>Small medical practices — 10 to 50 people — whose patient records and charts live on their own machines or a local document system, and who want their own documents to answer back.</p>
 <div class="contact">
 <p>Havenkeep is currently in development. We are speaking with medical practices and the IT providers who serve them.</p>
 <p>Contact: <a href="mailto:starsxxm@gmail.com">starsxxm@gmail.com</a></p>
 </div>
+<script>
+var DOCS = [{"id": "M1", "title": "Care Plan — Hypertension (Alex Sample)", "type": "Care plan", "date": "June 10, 2025", "text": "Care plan for Alex Sample — hypertension management. Prepared by Dr. Priya Raman, Riverside Family Care.\n\nGoal. Bring blood pressure below 130/80 within three months, and keep it there. Current reading at the June 10 visit was 148/92.\n\nMedication. Continue lisinopril 10 mg once daily in the morning. Do not stop the medication without speaking to the practice first.\n\nLifestyle. Reduce sodium to under 2,000 mg per day. Walk 30 minutes, five days a week. Limit alcohol to no more than one drink per day.\n\nFollow-up. Recheck blood pressure in four weeks, on July 8, 2025. Bring a home blood pressure log to the visit."}, {"id": "M2", "title": "Informed Consent Form — Skin Lesion Removal", "type": "Consent form", "date": "May 20, 2025", "text": "Informed consent — removal of a skin lesion on the left forearm. Patient: Alex Sample.\n\nProcedure. The lesion will be removed under local anesthetic and sent for laboratory examination. The procedure takes about 20 minutes.\n\nRisks. Bleeding, infection, scarring, and a small chance the lesion returns and needs further treatment. These risks were explained to the patient.\n\nAftercare. Keep the wound clean and dry for 48 hours. Change the dressing daily. Call the practice if there is increasing pain, redness, or fever.\n\nConsent. The patient confirmed understanding of the procedure and its risks and signed this form on May 20, 2025."}, {"id": "M3", "title": "Referral Letter — Cardiology (Dr. Alan Mercer)", "type": "Referral letter", "date": "July 8, 2025", "text": "Referral to cardiology — Dr. Alan Mercer, Heart & Vascular Associates. Patient: Alex Sample.\n\nReason for referral. Blood pressure remains above target at 146/90 despite three months on lisinopril 10 mg daily. An ECG on July 8 showed a borderline irregular rhythm.\n\nHistory. Hypertension diagnosed March 2025. No known heart disease. No chest pain reported. Family history: father had a heart attack at age 62.\n\nRequest. Please evaluate for secondary causes of hypertension and advise on medication adjustment. Urgency: routine, within four weeks."}, {"id": "M4", "title": "Visit Note — Annual Physical (Alex Sample)", "type": "Visit note", "date": "March 3, 2025", "text": "Annual physical — Alex Sample. Seen by Dr. Priya Raman.\n\nVitals. Blood pressure 142/88. Heart rate 76. Weight 82 kg. BMI 27.4.\n\nFindings. Lungs clear. Heart regular rate and rhythm. No swelling in the legs. Skin: small lesion noted on the left forearm, referred for removal.\n\nPlan. Start lisinopril 10 mg daily for blood pressure. Blood tests ordered: cholesterol panel and blood sugar. Return in three months."}, {"id": "M5", "title": "Lab Results Summary (Alex Sample)", "type": "Lab summary", "date": "March 12, 2025", "text": "Laboratory results summary — Alex Sample. Tests drawn March 10, 2025.\n\nCholesterol. Total cholesterol 218 mg/dL (target below 200). LDL 138 mg/dL (target below 100). HDL 52 mg/dL. Triglycerides 165 mg/dL.\n\nBlood sugar. Fasting glucose 104 mg/dL (borderline high; normal is below 100). HbA1c 5.8% (prediabetes range is 5.7–6.4%).\n\nAction. Start dietary changes and recheck cholesterol and blood sugar in six months. No medication change for cholesterol at this time."}, {"id": "M6", "title": "Prescription Refill Policy Note", "type": "Practice note", "date": "January 6, 2025", "text": "Prescription refill policy — Riverside Family Care.\n\nRefill requests take up to two business days to process. Please request refills before you run out of medication.\n\nRefills require a visit within the last twelve months. If it has been longer, the practice will ask you to book a visit before refilling.\n\nControlled medications are never refilled by phone. Those require an in-person visit."}, {"id": "M7", "title": "After-Visit Summary (Alex Sample)", "type": "After-visit summary", "date": "July 8, 2025", "text": "After-visit summary — Alex Sample, July 8, 2025 visit.\n\nToday. Blood pressure rechecked: 146/90. ECG showed a borderline irregular rhythm. Referred to cardiology, Dr. Alan Mercer.\n\nMedication. Continue lisinopril 10 mg daily. No change today.\n\nNext appointment. Cardiology within four weeks. Return to Riverside Family Care in eight weeks, or sooner if you notice chest pain, shortness of breath, or fainting."}, {"id": "M8", "title": "Patient Intake Form — New Patient (Alex Sample)", "type": "Intake form", "date": "February 2, 2025", "text": "New patient intake — Alex Sample. First visit to Riverside Family Care.\n\nReason for visit. Annual physical and blood pressure check.\n\nHistory. No current medications. No known allergies. No surgeries. Father had a heart attack at age 62.\n\nInsurance. Plan details on file with the front desk. A copy of the insurance card was scanned into the chart."}, {"id": "M9", "title": "Appointment Reminder Policy", "type": "Practice note", "date": "February 18, 2025", "text": "Appointment reminders — Riverside Family Care.\n\nPatients receive a text reminder three days before an appointment and a phone call the day before.\n\nCancellations. Please cancel at least 24 hours in advance. Missed appointments without notice may be charged a $25 fee.\n\nLate arrival. Arriving more than 15 minutes late may require rescheduling."}];
+
+var STOPWORDS = {};
+"a an the and or of to in on for with by at from as is are was were be been it its this that these those we our you your they he she his her not no do does did can could will would should what which who whom when where how much many i me my".split(" ").forEach(function(w){ STOPWORDS[w]=1; });
+var SYNONYMS = {lab:["laboratory"], doctor:["physician"], attorney:["lawyer"], lawyer:["attorney"], bill:["fee"], price:["fee"], cost:["fee"], payment:["fee"]};
+function stem(w){
+  if(w.length>4 && w.slice(-3)==="ies") w=w.slice(0,-3)+"y";
+  if(w.length>5 && w.slice(-3)==="ing") w=w.slice(0,-3);
+  if(w.length>4 && w.slice(-2)==="ed") w=w.slice(0,-2);
+  if(w.length>6 && w.slice(-4)==="ment") w=w.slice(0,-4);
+  if(w.length>3 && w.slice(-1)==="s" && w.slice(-2)!=="ss") w=w.slice(0,-1);
+  if(w.length>4 && w.slice(-2)==="al") w=w.slice(0,-2);
+  var n=w.length;
+  if(n>2 && w[n-1]===w[n-2] && "aeiou".indexOf(w[n-1])<0) w=w.slice(0,-1);
+  return w;
+}
+function tokenize(s){ return (s||"").toLowerCase().match(/[a-z0-9]+/g)||[]; }
+function queryTerms(q){
+  var out=[], seen={};
+  tokenize(q).forEach(function(raw){
+    if(STOPWORDS[raw]) return;
+    var t=stem(raw);
+    if(t.length<2||STOPWORDS[t]) return;
+    if(!seen[t]){seen[t]=1;out.push(t);}
+    (SYNONYMS[t]||[]).forEach(function(s){ s=stem(s); if(!seen[s]){seen[s]=1;out.push(s);} });
+  });
+  return out;
+}
+var N=DOCS.length, docTF=[], docLen=[], df={};
+DOCS.forEach(function(d){
+  var tf={}, toks=tokenize(d.text).map(stem), seen={};
+  toks.forEach(function(t){ tf[t]=(tf[t]||0)+1; });
+  docTF.push(tf); docLen.push(toks.length);
+  Object.keys(tf).forEach(function(t){ if(!seen[t]){seen[t]=1; df[t]=(df[t]||0)+1;} });
+});
+var avgdl=docLen.reduce(function(a,b){return a+b;},0)/N;
+var titleTF=[];
+DOCS.forEach(function(d){
+  var s={};
+  tokenize(d.title).map(stem).forEach(function(t){ if(t.length>1 && !STOPWORDS[t]) s[t]=1; });
+  titleTF.push(s);
+});
+function idf(t){ var d=df[t]||0; return Math.log(1+(N-d+0.5)/(d+0.5)); }
+function bm25(qterms,i){
+  var tf=docTF[i], score=0, k1=1.2, b=0.75;
+  qterms.forEach(function(t){
+    var f=tf[t]||0; if(!f) return;
+    score+=idf(t)*(f*(k1+1))/(f+k1*(1-b+b*docLen[i]/avgdl));
+  });
+  return score;
+}
+function paraScore(para,qterms){
+  var toks=tokenize(para).map(stem), tf={};
+  toks.forEach(function(t){ tf[t]=(tf[t]||0)+1; });
+  var s=0, matched=0;
+  qterms.forEach(function(t){ var f=tf[t]||0; if(f){ s+=idf(t)*(f/(f+1)); matched++; } });
+  return matched? s+0.3*matched : 0;
+}
+function searchKB(q){
+  var qterms=queryTerms(q);
+  if(!qterms.length) return {found:false, reason:"empty"};
+  var scored=DOCS.map(function(d,i){
+    var s=bm25(qterms,i), tm=0;
+    qterms.forEach(function(t){ if(titleTF[i][t]) tm++; });
+    return {doc:d, score:s+1.5*tm};
+  })
+    .filter(function(x){ return x.score>0; })
+    .sort(function(a,b){ return b.score-a.score; });
+  if(!scored.length) return {found:false, reason:"nomatch"};
+  // Answer from the single best document: its best-matching paragraph first,
+  // then its next best paragraph (or, if only one paragraph matched, its
+  // earliest other paragraph — so the answer reads as a coherent excerpt
+  // from the most relevant document, not a pointer from another one).
+  var topDoc=scored[0].doc;
+  var paras=topDoc.text.split("\n").map(function(p,i){ return {doc:topDoc, text:p.trim(), score:paraScore(p.trim(),qterms), idx:i}; }).filter(function(p){ return p.text; });
+  paras.sort(function(a,b){ return (b.score-a.score) || (a.idx-b.idx); });
+  var top=paras.slice(0,2);
+  var others=scored.slice(1,5).map(function(x){ return x.doc; });
+  return {found:true, query:q, passages:top, others:others};
+}
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function highlight(text,qterms){
+  var out=esc(text);
+  qterms.forEach(function(t){
+    var re=new RegExp("("+t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi");
+    out=out.replace(re,"<mark>$1</mark>");
+  });
+  return out;
+}
+function renderAnswer(res){
+  var box=document.getElementById("answer");
+  if(!res.found){
+    box.innerHTML='<p><strong>Not in the sample library.</strong> '+(res.reason==="empty"?"Type a question about the sample documents below.":"None of the sample documents below contain an answer to that. The real Havenkeep answers the same way about your own files — it never guesses.")+'</p>';
+    return;
+  }
+  var qterms=queryTerms(res.query);
+  var h='<p class="ans-label">Answer — from the sample library only</p>';
+  res.passages.forEach(function(p){
+    h+='<blockquote>'+highlight(p.text,qterms)+'</blockquote><p class="cite">Source: '+esc(p.doc.title)+' — '+esc(p.doc.type)+', '+esc(p.doc.date)+' &nbsp;<button class="open-doc" data-doc="'+p.doc.id+'">Open document</button></p>';
+  });
+  if(res.others.length){
+    h+='<p class="ans-label">Also relevant</p><ul>';
+    res.others.forEach(function(d){ h+='<li><button class="open-doc" data-doc="'+d.id+'">'+esc(d.title)+'</button> — '+esc(d.type)+', '+esc(d.date)+'</li>'; });
+    h+='</ul>';
+  }
+  box.innerHTML=h;
+}
+function renderLibrary(){
+  var list=document.getElementById("doc-list");
+  var h="";
+  DOCS.forEach(function(d){
+    h+='<div class="doc" id="doc-'+d.id+'"><button class="doc-head" data-doc="'+d.id+'" aria-expanded="false"><span class="doc-title">'+esc(d.title)+'</span><span class="doc-meta">'+esc(d.type)+' &middot; '+esc(d.date)+'</span></button><div class="doc-body" hidden>'+d.text.split("\n").filter(function(x){return x.trim();}).map(function(p){ return "<p>"+esc(p.trim())+"</p>"; }).join("")+'</div></div>';
+  });
+  list.innerHTML=h;
+}
+function openDoc(id){
+  var el=document.getElementById("doc-"+id); if(!el) return;
+  var body=el.querySelector(".doc-body"), head=el.querySelector(".doc-head");
+  var willOpen=body.hidden;
+  document.querySelectorAll(".doc-body").forEach(function(b){ b.hidden=true; });
+  document.querySelectorAll(".doc-head").forEach(function(b){ b.setAttribute("aria-expanded","false"); });
+  if(willOpen){ body.hidden=false; head.setAttribute("aria-expanded","true"); el.scrollIntoView({behavior:"smooth",block:"nearest"}); }
+}
+if(typeof document!=="undefined" && document.getElementById("ask-form")){
+  renderLibrary();
+  document.getElementById("ask-form").addEventListener("submit",function(e){
+    e.preventDefault();
+    var q=document.getElementById("ask-input").value.trim();
+    renderAnswer(searchKB(q));
+  });
+  document.querySelectorAll(".chip").forEach(function(c){
+    c.addEventListener("click",function(){
+      document.getElementById("ask-input").value=c.getAttribute("data-q");
+      renderAnswer(searchKB(c.getAttribute("data-q")));
+    });
+  });
+  document.addEventListener("click",function(e){
+    var t=e.target.closest? e.target.closest("[data-doc]") : null;
+    if(t) openDoc(t.getAttribute("data-doc"));
+  });
+}
+
+</script>
 </body>
 </html>
