@@ -38,7 +38,47 @@
   .doc-body { padding: 0 14px 14px; border-top: 1px solid #eee; font-size: 15px; }
   mark { background: #ffe58a; }
   .open-doc { background: none; border: 0; color: #1f5fa6; cursor: pointer; text-decoration: underline; font-size: 14px; padding: 0; font-family: inherit; }
-  @media (max-width: 560px) { body { padding: 32px 16px; } h1 { font-size: 26px; } .askbox { flex-direction: column; } .askbox button { width: 100%; } }
+  @media (max-width: 560px) { body { padding: 32px 16px; } h1 { font-size: 26px; } .askbox { flex-direction: column; } .askbox button { width: 100%; } .features { grid-template-columns: 1fr; } .compare { flex-direction: column; } }
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0 8px; }
+  .feature-card { text-align: left; background: #fff; border: 1px solid #c8d9ea; border-radius: 10px; padding: 14px; cursor: pointer; font-family: inherit; display: flex; flex-direction: column; gap: 4px; }
+  .feature-card strong { font-size: 16px; color: #1f5fa6; }
+  .feature-card span { font-size: 14px; color: #444; line-height: 1.45; }
+  .feature-card:hover { border-color: #1f5fa6; background: #f4f8fc; }
+  .filter-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+  .filter-chip { font-size: 14px; padding: 6px 12px; border: 1px solid #999; background: #fff; border-radius: 999px; cursor: pointer; font-family: inherit; }
+  .filter-chip[aria-pressed="true"] { background: #1f5fa6; color: #fff; border-color: #1f5fa6; }
+  .lib-note { font-size: 14px; color: #555; }
+  .uploader { border: 2px solid #1f5fa6; background: #eef4fa; border-radius: 10px; padding: 20px; margin: 24px 0 8px; }
+  .uploader h2 { margin-top: 0; }
+  .upload-note { font-size: 14px; color: #555; }
+  .upload-area { display: block; border: 1px solid #1f5fa6; color: #1f5fa6; background: #fff; border-radius: 8px; padding: 14px; text-align: center; cursor: pointer; font-weight: 600; }
+  .upload-hint { display: block; font-weight: 400; font-size: 13px; color: #666; margin-top: 4px; }
+  .user-badge { font-size: 12px; font-weight: 600; color: #7a5b00; background: #fff4d6; border: 1px solid #e8c96a; border-radius: 999px; padding: 1px 8px; margin-left: 6px; white-space: nowrap; }
+  #remove-files { margin-top: 8px; background: #fff; border: 1px solid #999; border-radius: 8px; padding: 8px 14px; cursor: pointer; font-size: 14px; font-family: inherit; }
+  #upload-status { font-size: 15px; }
+  .demo-note { background: #f4f8fc; border: 1px solid #c8d9ea; border-radius: 8px; padding: 14px 16px; margin: 20px 0 8px; font-size: 15px; }
+  .tour-again { background: none; border: 1px solid #1f5fa6; color: #1f5fa6; border-radius: 999px; padding: 8px 16px; cursor: pointer; font-size: 14px; font-family: inherit; }
+  .spotlight { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+  .spotlight h3 { margin: 0 0 6px; font-size: 17px; }
+  .spotlight p { margin: 6px 0; }
+  .demo-tag { display: inline-block; font-size: 13px; font-weight: 600; color: #7a5b00; background: #fff4d6; border: 1px solid #e8c96a; border-radius: 999px; padding: 2px 10px; }
+  .spot-toggle { background: #1f5fa6; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; cursor: pointer; font-size: 15px; font-family: inherit; margin-top: 8px; }
+  .spot-body { margin-top: 12px; border-top: 1px solid #eee; padding-top: 12px; }
+  .spot-body ul { padding-left: 20px; }
+  .spot-body li { margin-bottom: 8px; }
+  .compare { display: flex; gap: 12px; }
+  .compare-col { flex: 1; border: 1px solid #ddd; border-radius: 8px; padding: 12px; min-width: 0; }
+  .compare-col h4 { margin: 0 0 8px; font-size: 15px; }
+  .compare-col p { font-size: 14px; }
+  #tour-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 50; }
+  #tour-card { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); width: min(560px, calc(100% - 32px)); background: #fff; border-radius: 12px; padding: 20px; z-index: 70; box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+  #tour-card h3 { margin: 0 0 6px; font-size: 18px; }
+  #tour-count { font-size: 13px; color: #666; margin: 0 0 4px; }
+  .tour-buttons { display: flex; gap: 8px; margin-top: 14px; }
+  .tour-buttons button { font-size: 15px; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-family: inherit; }
+  #tour-next { background: #1f5fa6; color: #fff; border: 0; }
+  #tour-back { background: #fff; border: 1px solid #999; }
+  #tour-skip { background: none; border: 0; color: #1f5fa6; text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -46,7 +86,7 @@
 <p class="tagline">A document Q&amp;A system that runs on your practice's own machine.</p>
 <div class="banner"><strong>Online demo — sample library</strong>Every document on this page is fictional, written for demonstration only. The real Havenkeep indexes your practice's own files, on your practice's own machine — nothing here is your data, and nothing you type leaves this page.</div>
 <h2>Try it now — ask the sample library</h2>
-<p>Type a question. The demo searches the sample documents below and answers with citations. If the answer isn't in the sample files, it says so.</p>
+<p>Type a question. The demo searches the sample documents below — and any files you upload — and answers with citations. If the answer isn't in the files, it says so.</p>
 <form id="ask-form" action="#" onsubmit="return false;">
 <div class="askbox"><textarea id="ask-input" rows="2" placeholder="Ask about the sample files&hellip;" aria-label="Ask a question"></textarea><button type="submit">Ask</button></div>
 </form>
@@ -56,11 +96,36 @@
     <button type="button" class="chip" data-q="What did the last lab results show?">What did the last lab results show?</button>
     <button type="button" class="chip" data-q="What does the consent form cover before the procedure?">What does the consent form cover before the procedure?</button>
 </div>
-<div class="answer" id="answer" aria-live="polite"><p>Ask a question above, or tap an example. Answers come only from the sample documents below — nothing is made up.</p></div>
-<div class="contact-cta"><a class="cta-button" href="mailto:starsxxm@gmail.com">Email us</a><p>Email us to talk about your practice's files — we reply within one business day.</p></div>
-<h2>Sample library — 9 fictional documents</h2>
-<p>Tap any document to read it in full.</p>
+<div class="answer" id="answer" aria-live="polite"><p>Ask a question above, or tap an example. Answers come only from the sample documents below and any files you upload — nothing is made up.</p></div>
+<div class="uploader" id="uploader">
+<h2>Try it with your own file</h2>
+<p>Upload a plain-text file (.txt, .md or .csv — up to 5 files, 1 MB each) and ask the demo about it. This page is a working browser demo: it searches by keywords over the sample library plus your files. <strong>Your files stay in your browser — nothing is uploaded.</strong></p>
+<p class="upload-note">Text files for this demo — PDFs and other formats are not supported here.</p>
+<label class="upload-area" for="file-input">Choose text files to add<span class="upload-hint">.txt, .md, .csv · max 5 files · 1 MB each</span></label>
+<input type="file" id="file-input" accept=".txt,.md,.csv" multiple hidden>
+<p id="upload-status" aria-live="polite"></p>
+<button type="button" id="remove-files" hidden>Remove my files</button>
+</div>
+<h2>Features — try them</h2>
+<p>Everything below runs on this page. Tap a card to try it.</p>
+<div class="features">
+  <button type="button" class="feature-card" data-feature="ask"><strong>Ask your files</strong><span>e.g. “What is the care plan for hypertension?” — answered with the passage it came from.</span></button>
+  <button type="button" class="feature-card" data-feature="browse"><strong>Browse the library</strong><span>Read the sample care records — care plans, consent forms, referrals, visit notes.</span></button>
+  <button type="button" class="feature-card" data-feature="filter"><strong>Filter by category</strong><span>Show only care plans, referrals, lab summaries or notes.</span></button>
+  <button type="button" class="feature-card" data-feature="upload"><strong>Upload your own files</strong><span>Add your own care documents (.txt, .md, .csv) and ask about them — in this browser only.</span></button>
+</div>
+<p><button type="button" class="tour-again" id="tour-again">Take the tour again</button></p>
+<div class="contact-cta" id="contact-cta"><a class="cta-button" href="mailto:starsxxm@gmail.com">Email us</a><p>Email us to talk about your practice's files — we reply within one business day.</p></div>
+<div class="demo-note"><p><strong>About this page.</strong> What you are using here is the browser demo — it works on the sample files and any text file you drop in, right here in your browser. The product we deliver runs on your own machine, on all your files, with a local AI model. It includes everything you see here, plus more. Need something specific? We build custom features to your requirements — tell us by email (the Email us button above).</p></div>
+<h2 id="library">Sample library — <span id="lib-count">9</span> documents</h2>
+<p>Tap any document to read it in full. The sample documents are fictional — starter data so you can try the demo right away.</p>
+<p id="lib-note" class="lib-note"></p>
+<div class="filter-chips" id="filter-chips" role="group" aria-label="Filter by document type"></div>
 <div id="doc-list"></div>
+<h2>For medical practices — two more tools</h2>
+<p>Built on the same sample files above. Open one to try it.</p>
+<div class="spotlight"><h3>Care plan at a glance</h3><p>Goal, medication and follow-ups from the care plan — in one view.</p><button type="button" class="spot-toggle" data-spotlight="careplan">Show</button><div class="spot-body" id="spot-careplan" hidden></div></div>
+<div class="spotlight"><h3>Medications &amp; refills</h3><p>The medications in these records, with the practice's refill policy.</p><button type="button" class="spot-toggle" data-spotlight="meds">Show</button><div class="spot-body" id="spot-meds" hidden></div></div>
 <h2>What Havenkeep is</h2>
 <p>Ask your practice's records a question. Every answer carries its source — one click takes you to the exact passage it came from. If the answer isn't in your files, it says so.</p>
 <ul>
@@ -78,6 +143,9 @@
 var DOCS = [{"id": "M1", "title": "Care Plan — Hypertension (Alex Sample)", "type": "Care plan", "date": "June 10, 2025", "text": "Care plan for Alex Sample — hypertension management. Prepared by Dr. Priya Raman, Riverside Family Care.\n\nGoal. Bring blood pressure below 130/80 within three months, and keep it there. Current reading at the June 10 visit was 148/92.\n\nMedication. Continue lisinopril 10 mg once daily in the morning. Do not stop the medication without speaking to the practice first.\n\nLifestyle. Reduce sodium to under 2,000 mg per day. Walk 30 minutes, five days a week. Limit alcohol to no more than one drink per day.\n\nFollow-up. Recheck blood pressure in four weeks, on July 8, 2025. Bring a home blood pressure log to the visit."}, {"id": "M2", "title": "Informed Consent Form — Skin Lesion Removal", "type": "Consent form", "date": "May 20, 2025", "text": "Informed consent — removal of a skin lesion on the left forearm. Patient: Alex Sample.\n\nProcedure. The lesion will be removed under local anesthetic and sent for laboratory examination. The procedure takes about 20 minutes.\n\nRisks. Bleeding, infection, scarring, and a small chance the lesion returns and needs further treatment. These risks were explained to the patient.\n\nAftercare. Keep the wound clean and dry for 48 hours. Change the dressing daily. Call the practice if there is increasing pain, redness, or fever.\n\nConsent. The patient confirmed understanding of the procedure and its risks and signed this form on May 20, 2025."}, {"id": "M3", "title": "Referral Letter — Cardiology (Dr. Alan Mercer)", "type": "Referral letter", "date": "July 8, 2025", "text": "Referral to cardiology — Dr. Alan Mercer, Heart & Vascular Associates. Patient: Alex Sample.\n\nReason for referral. Blood pressure remains above target at 146/90 despite three months on lisinopril 10 mg daily. An ECG on July 8 showed a borderline irregular rhythm.\n\nHistory. Hypertension diagnosed March 2025. No known heart disease. No chest pain reported. Family history: father had a heart attack at age 62.\n\nRequest. Please evaluate for secondary causes of hypertension and advise on medication adjustment. Urgency: routine, within four weeks."}, {"id": "M4", "title": "Visit Note — Annual Physical (Alex Sample)", "type": "Visit note", "date": "March 3, 2025", "text": "Annual physical — Alex Sample. Seen by Dr. Priya Raman.\n\nVitals. Blood pressure 142/88. Heart rate 76. Weight 82 kg. BMI 27.4.\n\nFindings. Lungs clear. Heart regular rate and rhythm. No swelling in the legs. Skin: small lesion noted on the left forearm, referred for removal.\n\nPlan. Start lisinopril 10 mg daily for blood pressure. Blood tests ordered: cholesterol panel and blood sugar. Return in three months."}, {"id": "M5", "title": "Lab Results Summary (Alex Sample)", "type": "Lab summary", "date": "March 12, 2025", "text": "Laboratory results summary — Alex Sample. Tests drawn March 10, 2025.\n\nCholesterol. Total cholesterol 218 mg/dL (target below 200). LDL 138 mg/dL (target below 100). HDL 52 mg/dL. Triglycerides 165 mg/dL.\n\nBlood sugar. Fasting glucose 104 mg/dL (borderline high; normal is below 100). HbA1c 5.8% (prediabetes range is 5.7–6.4%).\n\nAction. Start dietary changes and recheck cholesterol and blood sugar in six months. No medication change for cholesterol at this time."}, {"id": "M6", "title": "Prescription Refill Policy Note", "type": "Practice note", "date": "January 6, 2025", "text": "Prescription refill policy — Riverside Family Care.\n\nRefill requests take up to two business days to process. Please request refills before you run out of medication.\n\nRefills require a visit within the last twelve months. If it has been longer, the practice will ask you to book a visit before refilling.\n\nControlled medications are never refilled by phone. Those require an in-person visit."}, {"id": "M7", "title": "After-Visit Summary (Alex Sample)", "type": "After-visit summary", "date": "July 8, 2025", "text": "After-visit summary — Alex Sample, July 8, 2025 visit.\n\nToday. Blood pressure rechecked: 146/90. ECG showed a borderline irregular rhythm. Referred to cardiology, Dr. Alan Mercer.\n\nMedication. Continue lisinopril 10 mg daily. No change today.\n\nNext appointment. Cardiology within four weeks. Return to Riverside Family Care in eight weeks, or sooner if you notice chest pain, shortness of breath, or fainting."}, {"id": "M8", "title": "Patient Intake Form — New Patient (Alex Sample)", "type": "Intake form", "date": "February 2, 2025", "text": "New patient intake — Alex Sample. First visit to Riverside Family Care.\n\nReason for visit. Annual physical and blood pressure check.\n\nHistory. No current medications. No known allergies. No surgeries. Father had a heart attack at age 62.\n\nInsurance. Plan details on file with the front desk. A copy of the insurance card was scanned into the chart."}, {"id": "M9", "title": "Appointment Reminder Policy", "type": "Practice note", "date": "February 18, 2025", "text": "Appointment reminders — Riverside Family Care.\n\nPatients receive a text reminder three days before an appointment and a phone call the day before.\n\nCancellations. Please cancel at least 24 hours in advance. Missed appointments without notice may be charged a $25 fee.\n\nLate arrival. Arriving more than 15 minutes late may require rescheduling."}];
 var DEDUPE_OPEN_DOC = false;
 var DEMOTE_FIRST_PARA = true;
+var TOUR_STEPS = [{"target": "ask-form", "title": "Ask a question", "text": "Type a question about your practice's records. The demo answers with the exact passage it came from — nothing made up. Try: “What is the care plan for hypertension?”"}, {"target": "library", "title": "Browse the sample library", "text": "These are sample care records — care plans, consent forms, referrals, visit notes. Starter data so you can try the demo right away."}, {"target": "filter-chips", "title": "Filter by type", "text": "Show only the kind of record you need — care plans, referrals, lab summaries or notes."}, {"target": "uploader", "title": "Your own files", "text": "Drop in one of your own care documents and ask it, right here in your browser. Nothing is uploaded — your files stay on your machine."}, {"target": "contact-cta", "title": "Email us", "text": "Like what you see? Tell us what you need — we reply within one business day. The product we deliver runs on your own machine, on all your files, with a local AI model — everything you see here, plus more. Need something specific? We build it to your requirements."}];
+var SPOTLIGHTS = [{"key": "careplan", "title": "Care plan at a glance", "desc": "Goal, medication and follow-ups from the care plan — in one view.", "demo": false}, {"key": "meds", "title": "Medications & refills", "desc": "The medications in these records, with the practice's refill policy.", "demo": false}];
+var EXAMPLE_Q = "What is the care plan for hypertension?";
 
 var STOPWORDS = {};
 "a an the and or of to in on for with by at from as is are was were be been it its this that these those we our you your they he she his her not no do does did can could will would should what which who whom when where how much many i me my".split(" ").forEach(function(w){ STOPWORDS[w]=1; });
@@ -105,20 +173,24 @@ function queryTerms(q){
   });
   return out;
 }
-var N=DOCS.length, docTF=[], docLen=[], df={};
-DOCS.forEach(function(d){
-  var tf={}, toks=tokenize(d.text).map(stem), seen={};
-  toks.forEach(function(t){ tf[t]=(tf[t]||0)+1; });
-  docTF.push(tf); docLen.push(toks.length);
-  Object.keys(tf).forEach(function(t){ if(!seen[t]){seen[t]=1; df[t]=(df[t]||0)+1;} });
-});
-var avgdl=docLen.reduce(function(a,b){return a+b;},0)/N;
-var titleTF=[];
-DOCS.forEach(function(d){
-  var s={};
-  tokenize(d.title).map(stem).forEach(function(t){ if(t.length>1 && !STOPWORDS[t]) s[t]=1; });
-  titleTF.push(s);
-});
+var N, docTF, docLen, df, avgdl, titleTF;
+function rebuildIndex(){
+  N=DOCS.length; docTF=[]; docLen=[]; df={};
+  DOCS.forEach(function(d){
+    var tf={}, toks=tokenize(d.text).map(stem), seen={};
+    toks.forEach(function(t){ tf[t]=(tf[t]||0)+1; });
+    docTF.push(tf); docLen.push(toks.length);
+    Object.keys(tf).forEach(function(t){ if(!seen[t]){seen[t]=1; df[t]=(df[t]||0)+1;} });
+  });
+  avgdl=docLen.reduce(function(a,b){return a+b;},0)/N;
+  titleTF=[];
+  DOCS.forEach(function(d){
+    var s={};
+    tokenize(d.title).map(stem).forEach(function(t){ if(t.length>1 && !STOPWORDS[t]) s[t]=1; });
+    titleTF.push(s);
+  });
+}
+rebuildIndex();
 function idf(t){ var d=df[t]||0; return Math.log(1+(N-d+0.5)/(d+0.5)); }
 function bm25(qterms,i){
   var tf=docTF[i], score=0, k1=1.2, b=0.75;
@@ -200,13 +272,43 @@ function renderAnswer(res){
   }
   box.innerHTML=h;
 }
+var currentFilter="All";
+function docTypes(){
+  var seen={}, out=[];
+  DOCS.forEach(function(d){ if(!seen[d.type]){seen[d.type]=1; out.push(d.type);} });
+  return out;
+}
+function visibleDocs(){
+  if(currentFilter==="All") return DOCS;
+  return DOCS.filter(function(d){ return d.type===currentFilter; });
+}
+function setFilter(t){
+  currentFilter=t;
+  renderFilterChips();
+  renderLibrary();
+}
+function renderFilterChips(){
+  var wrap=document.getElementById("filter-chips"); if(!wrap) return;
+  var types=["All"].concat(docTypes());
+  wrap.innerHTML=types.map(function(t){
+    return '<button type="button" class="filter-chip" data-filter="'+esc(t)+'" aria-pressed="'+(t===currentFilter)+'">'+esc(t)+'</button>';
+  }).join("");
+}
 function renderLibrary(){
   var list=document.getElementById("doc-list");
+  var shown=visibleDocs();
   var h="";
-  DOCS.forEach(function(d){
-    h+='<div class="doc" id="doc-'+d.id+'"><button class="doc-head" data-doc="'+d.id+'" aria-expanded="false"><span class="doc-title">'+esc(d.title)+'</span><span class="doc-meta">'+esc(d.type)+' &middot; '+esc(d.date)+'</span></button><div class="doc-body" hidden>'+d.text.split("\n").filter(function(x){return x.trim();}).map(function(p){ return "<p>"+esc(p.trim())+"</p>"; }).join("")+'</div></div>';
+  shown.forEach(function(d){
+    h+='<div class="doc" id="doc-'+d.id+'"><button class="doc-head" data-doc="'+d.id+'" aria-expanded="false"><span class="doc-title">'+esc(d.title)+(d.user?' <span class="user-badge">Your file (this browser only)</span>':'')+'</span><span class="doc-meta">'+esc(d.type)+' &middot; '+esc(d.date)+'</span></button><div class="doc-body" hidden>'+d.text.split("\n").filter(function(x){return x.trim();}).map(function(p){ return "<p>"+esc(p.trim())+"</p>"; }).join("")+'</div></div>';
   });
   list.innerHTML=h;
+  var count=document.getElementById("lib-count"); if(count) count.textContent=String(DOCS.length);
+  var note=document.getElementById("lib-note");
+  if(note){
+    if(currentFilter!=="All") note.textContent="Showing "+shown.length+" of "+DOCS.length+" documents — tap “All” to see everything.";
+    else if(userDocs.length) note.textContent="Tap any document to read it in full. "+userDocs.length+" of these are your files, kept in this browser only.";
+    else note.textContent="";
+  }
 }
 function openDoc(id){
   var el=document.getElementById("doc-"+id); if(!el) return;
@@ -216,7 +318,252 @@ function openDoc(id){
   document.querySelectorAll(".doc-head").forEach(function(b){ b.setAttribute("aria-expanded","false"); });
   if(willOpen){ body.hidden=false; head.setAttribute("aria-expanded","true"); el.scrollIntoView({behavior:"smooth",block:"nearest"}); }
 }
+// --- visitor's own files (browser only; never uploaded) ---
+var userDocs=[], userSeq=0;
+function updateRemoveButton(){
+  var b=document.getElementById("remove-files"); if(b) b.hidden=userDocs.length===0;
+}
+function addUserDoc(name, text){
+  var doc={id:"U"+(++userSeq), title:name, type:"Your file", date:"This browser only", text:text||"", user:true};
+  DOCS.push(doc); userDocs.push(doc);
+  rebuildIndex(); renderFilterChips(); renderLibrary(); updateRemoveButton(); refreshSpotlights();
+  return doc;
+}
+function removeUserDocs(){
+  if(!userDocs.length) return;
+  DOCS=DOCS.filter(function(d){ return !d.user; });
+  userDocs=[];
+  if(currentFilter==="Your file") currentFilter="All";
+  rebuildIndex(); renderFilterChips(); renderLibrary(); updateRemoveButton(); refreshSpotlights();
+}
+function handleFiles(fileList){
+  var files=Array.prototype.slice.call(fileList||[]);
+  var status=document.getElementById("upload-status");
+  function say(msg){ if(status) status.textContent=msg; }
+  if(!files.length) return;
+  var room=5-userDocs.length;
+  if(room<=0){ say("You already have 5 files in this demo. Remove them to add different ones."); return; }
+  if(files.length>room){ say("Only "+room+" more file"+(room===1?"":"s")+" fit in this demo — adding the first "+room+"."); files=files.slice(0,room); }
+  var accepted=[".txt",".md",".csv"];
+  var pending=0, added=0, problems=[];
+  function done(){
+    if(pending>0) return;
+    updateRemoveButton();
+    var msg="";
+    if(added) msg+=added+" file"+(added===1?"":"s")+" added — ask the demo about them.";
+    if(problems.length) msg+=(msg?" ":"")+"Couldn't add: "+problems.join("; ")+".";
+    if(msg) say(msg);
+  }
+  files.forEach(function(f){
+    var name=f.name||"file";
+    var dot=name.lastIndexOf(".");
+    var ext=dot>=0? name.slice(dot).toLowerCase() : "";
+    if(accepted.indexOf(ext)<0){ problems.push(name+" — only .txt, .md and .csv files"); return; }
+    if(f.size>1024*1024){ problems.push(name+" — over the 1 MB limit"); return; }
+    if(typeof FileReader==="undefined"){ problems.push(name+" — this browser can't read files"); return; }
+    pending++;
+    var r=new FileReader();
+    r.onload=function(){ try{ addUserDoc(name, String(r.result||"")); added++; }catch(e){ problems.push(name+" — couldn't be read as text"); } pending--; done(); };
+    r.onerror=function(){ problems.push(name+" — couldn't be read as text"); pending--; done(); };
+    try{ r.readAsText(f); }catch(e){ problems.push(name+" — couldn't be read as text"); pending--; done(); }
+  });
+  done();
+}
+
+// --- sentence helpers + data extractors (read DOCS: samples + uploaded files) ---
+function sentencesOf(text){
+  var m=(text||"").replace(/\n/g," ").match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)||[];
+  return m.map(function(s){ return s.trim(); }).filter(function(s){ return s; });
+}
+var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function extractDates(){
+  var out=[], seen={};
+  DOCS.forEach(function(d){
+    sentencesOf(d.text).forEach(function(s){
+      var re=/\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})(?:,\s*(\d{4}))?\b/g, m;
+      while((m=re.exec(s))){
+        var key=d.id+"|"+s+"|"+m[0];
+        if(seen[key]) continue; seen[key]=1;
+        var year=m[3]?parseInt(m[3],10):9999;
+        out.push({date:m[0], sort:year*10000+(MONTHS.indexOf(m[1])+1)*100+parseInt(m[2],10), rel:false, sentence:s, doc:d});
+      }
+      var rr=/\bwithin\s+(\d+)\s+days?\b/gi, r;
+      while((r=rr.exec(s))){
+        var k2=d.id+"|"+s+"|"+r[0];
+        if(seen[k2]) continue; seen[k2]=1;
+        out.push({date:r[0], sort:99999999, rel:true, sentence:s, doc:d});
+      }
+    });
+  });
+  out.sort(function(a,b){ return a.sort-b.sort; });
+  return out;
+}
+function extractNumbers(){
+  var out=[], seen={};
+  DOCS.forEach(function(d){
+    sentencesOf(d.text).forEach(function(s){
+      var re=/\$[\d,]+(?:\.\d{2})?|\b\d+(?:\.\d+)?%/g, m;
+      while((m=re.exec(s))){
+        var key=d.id+"|"+s+"|"+m[0];
+        if(seen[key]) continue; seen[key]=1;
+        out.push({figure:m[0], sentence:s, doc:d});
+      }
+    });
+  });
+  return out;
+}
+function extractLabeled(labels){
+  var out=[];
+  DOCS.forEach(function(d){
+    d.text.split("\n").forEach(function(p){
+      var t=p.trim();
+      labels.forEach(function(lb){
+        if(t.indexOf(lb+".")===0) out.push({label:lb, text:t.slice(lb.length+1).trim(), doc:d});
+      });
+    });
+  });
+  return out;
+}
+
+// --- industry spotlight renderers (pure functions of DOCS; return HTML) ---
+function renderDateList(){
+  var ds=extractDates();
+  if(!ds.length) return '<p>Not in the sample library.</p>';
+  var h='<ul>';
+  ds.forEach(function(x){
+    h+='<li><strong>'+esc(x.date)+'</strong> — '+esc(x.sentence)+' <span class="cite">('+esc(x.doc.title)+')</span></li>';
+  });
+  return h+'</ul>';
+}
+function renderNumbers(){
+  var ns=extractNumbers();
+  if(!ns.length) return '<p>Not in the sample library.</p>';
+  var shown=ns.slice(0,12);
+  var h='<ul>';
+  shown.forEach(function(x){ h+='<li><strong>'+esc(x.figure)+'</strong> — '+esc(x.sentence)+' <span class="cite">('+esc(x.doc.title)+')</span></li>'; });
+  h+='</ul>';
+  if(ns.length>12) h+='<p class="cite">Showing 12 of '+ns.length+' figures.</p>';
+  return h;
+}
+function renderCarePlan(){
+  var items=extractLabeled(["Goal","Medication","Follow-up"]);
+  if(!items.length) return '<p>Not in the sample library.</p>';
+  var order={"Goal":0,"Medication":1,"Follow-up":2};
+  items.sort(function(a,b){ return order[a.label]-order[b.label]; });
+  var h="";
+  items.forEach(function(x){
+    h+='<p><strong>'+esc(x.label)+'.</strong> '+esc(x.text)+' <span class="cite">('+esc(x.doc.title)+')</span></p>';
+  });
+  return h;
+}
+function renderMeds(){
+  var meds=extractLabeled(["Medication"]);
+  var pol=null;
+  DOCS.forEach(function(d){ if(/refill/i.test(d.title)) pol=d; });
+  var h="";
+  if(meds.length){
+    h+='<p class="ans-label">Medications</p><ul>';
+    meds.forEach(function(x){ h+='<li>'+esc(x.text)+' <span class="cite">('+esc(x.doc.title)+')</span></li>'; });
+    h+='</ul>';
+  }
+  if(pol){
+    h+='<p class="ans-label">Refill policy — '+esc(pol.title)+'</p>';
+    pol.text.split("\n").filter(function(p){ return p.trim(); }).forEach(function(p){ h+='<p>'+esc(p.trim())+'</p>'; });
+  }
+  if(!h) return '<p>Not in the sample library.</p>';
+  return h;
+}
+function renderAudit(){
+  var docs=DOCS.filter(function(d){ return d.type==="Review memo" || /audit/i.test(d.title); });
+  if(!docs.length) return '<p>Not in the sample library.</p>';
+  var h="";
+  docs.forEach(function(d){
+    h+='<p class="ans-label">'+esc(d.title)+' — '+esc(d.date)+'</p>';
+    d.text.split("\n").filter(function(p){ return p.trim(); }).forEach(function(p){ h+='<p>'+esc(p.trim())+'</p>'; });
+  });
+  return h;
+}
+function renderCompare(){
+  var eng=null;
+  DOCS.forEach(function(d){ if(/version 2/i.test(d.text) && /version 1/i.test(d.text)) eng=d; });
+  if(!eng) return '<p>Not in the sample library.</p>';
+  var paras=eng.text.split("\n").map(function(p){ return p.trim(); }).filter(function(p){ return p; });
+  var vPara="";
+  paras.forEach(function(p){ if(/version 2/i.test(p)) vPara=p; });
+  var dm=vPara.match(/Version 1,?\s+dated\s+([A-Z][a-z]+ \d{1,2}, \d{4})/i);
+  var d1=dm?dm[1]:"the date in the sample library";
+  var h='<p><span class="demo-tag">Demo — with the sample data</span></p><p>The sample library holds the current version in full. The old version is known only by its date and status — its full text is not in the sample library.</p>';
+  h+='<div class="compare"><div class="compare-col"><h4>Version 2 — '+esc(eng.date)+'</h4>';
+  paras.forEach(function(p){
+    if(p===vPara) h+='<p><mark>'+esc(p)+'</mark></p>';
+    else h+='<p>'+esc(p)+'</p>';
+  });
+  h+='</div><div class="compare-col"><h4>Version 1 — '+esc(d1)+'</h4><p><strong>Full text not in the sample library.</strong></p><blockquote>'+esc(vPara)+'</blockquote><p>Known from the library: dated '+esc(d1)+'; superseded by version 2; not in effect.</p></div></div>';
+  return h;
+}
+function renderSpotlight(key){
+  if(key==="compare") return renderCompare();
+  if(key==="dates") return renderDateList();
+  if(key==="careplan") return renderCarePlan();
+  if(key==="meds") return renderMeds();
+  if(key==="numbers") return renderNumbers();
+  if(key==="audit") return renderAudit();
+  return "<p>Not available.</p>";
+}
+function refreshSpotlights(){
+  if(typeof document==="undefined") return;
+  document.querySelectorAll(".spot-toggle").forEach(function(b){
+    var key=b.getAttribute("data-spotlight");
+    var body=document.getElementById("spot-"+key);
+    if(body && !body.hidden) body.innerHTML=renderSpotlight(key);
+  });
+}
+
+// --- guided tour (first visit only; localStorage remembers) ---
+var tourIndex=-1, tourPrev=null;
+function tourSeen(){
+  try{ return typeof localStorage!=="undefined" && localStorage.getItem("havenkeep-tour-seen")==="1"; }catch(e){ return true; }
+}
+function markTourSeen(){
+  try{ if(typeof localStorage!=="undefined") localStorage.setItem("havenkeep-tour-seen","1"); }catch(e){}
+}
+function setHighlight(el,on){
+  if(!el || !el.style) return;
+  if(on){ el.style.outline="3px solid #1f5fa6"; el.style.outlineOffset="4px"; el.style.position="relative"; el.style.zIndex="60"; }
+  else { el.style.outline=""; el.style.outlineOffset=""; el.style.position=""; el.style.zIndex=""; }
+}
+function showTourStep(i){
+  var overlay=document.getElementById("tour-overlay");
+  if(!overlay || !TOUR_STEPS.length) return;
+  if(tourPrev) setHighlight(tourPrev,false);
+  if(i<0 || i>=TOUR_STEPS.length){ endTour(); return; }
+  tourIndex=i;
+  var step=TOUR_STEPS[i];
+  var target=document.getElementById(step.target);
+  if(target){ if(target.scrollIntoView) target.scrollIntoView({behavior:"smooth",block:"center"}); setHighlight(target,true); tourPrev=target; }
+  var title=document.getElementById("tour-title"); if(title) title.textContent=step.title;
+  var text=document.getElementById("tour-text"); if(text) text.textContent=step.text;
+  var count=document.getElementById("tour-count"); if(count) count.textContent="Step "+(i+1)+" of "+TOUR_STEPS.length;
+  var back=document.getElementById("tour-back"); if(back) back.disabled=(i===0);
+  var next=document.getElementById("tour-next"); if(next) next.textContent=(i===TOUR_STEPS.length-1)?"Finish":"Next";
+  overlay.hidden=false;
+}
+function endTour(){
+  var overlay=document.getElementById("tour-overlay");
+  if(overlay) overlay.hidden=true;
+  if(tourPrev) setHighlight(tourPrev,false);
+  tourPrev=null; tourIndex=-1;
+  markTourSeen();
+}
+function startTour(){ showTourStep(0); }
+function maybeStartTour(){
+  if(tourSeen()) return;
+  setTimeout(function(){ if(!tourSeen()) startTour(); }, 600);
+}
+function goTo(id){ var el=document.getElementById(id); if(el && el.scrollIntoView) el.scrollIntoView({behavior:"smooth",block:"start"}); }
+
 if(typeof document!=="undefined" && document.getElementById("ask-form")){
+  renderFilterChips();
   renderLibrary();
   document.getElementById("ask-form").addEventListener("submit",function(e){
     e.preventDefault();
@@ -233,8 +580,62 @@ if(typeof document!=="undefined" && document.getElementById("ask-form")){
     var t=e.target.closest? e.target.closest("[data-doc]") : null;
     if(t) openDoc(t.getAttribute("data-doc"));
   });
+  var fc=document.getElementById("filter-chips");
+  if(fc) fc.addEventListener("click",function(e){
+    var t=e.target.closest? e.target.closest("[data-filter]") : null;
+    if(t) setFilter(t.getAttribute("data-filter"));
+  });
+  document.querySelectorAll(".feature-card").forEach(function(card){
+    card.addEventListener("click",function(){
+      var f=card.getAttribute("data-feature");
+      if(f==="ask"){
+        goTo("ask-form");
+        var inp=document.getElementById("ask-input");
+        if(inp){ if(!inp.value && typeof EXAMPLE_Q!=="undefined") inp.value=EXAMPLE_Q; if(inp.focus) inp.focus(); }
+      } else if(f==="browse"){ goTo("library"); }
+      else if(f==="filter"){
+        goTo("filter-chips");
+        var first=document.querySelector(".filter-chip");
+        if(first && first.focus) first.focus();
+      }
+      else if(f==="upload"){
+        goTo("uploader");
+        var fi=document.getElementById("file-input");
+        if(fi && fi.click) fi.click();
+      }
+    });
+  });
+  var fi=document.getElementById("file-input");
+  if(fi) fi.addEventListener("change",function(){ handleFiles(fi.files); fi.value=""; });
+  var rf=document.getElementById("remove-files");
+  if(rf) rf.addEventListener("click",function(){
+    removeUserDocs();
+    var st=document.getElementById("upload-status");
+    if(st) st.textContent="Your files are removed.";
+  });
+  document.querySelectorAll(".spot-toggle").forEach(function(b){
+    b.addEventListener("click",function(){
+      var key=b.getAttribute("data-spotlight");
+      var body=document.getElementById("spot-"+key); if(!body) return;
+      if(body.hidden){ body.innerHTML=renderSpotlight(key); body.hidden=false; b.textContent="Hide"; }
+      else { body.hidden=true; b.textContent="Show"; }
+    });
+  });
+  var tb=document.getElementById("tour-back"); if(tb) tb.addEventListener("click",function(){ showTourStep(tourIndex-1); });
+  var tn=document.getElementById("tour-next"); if(tn) tn.addEventListener("click",function(){ showTourStep(tourIndex+1); });
+  var ts=document.getElementById("tour-skip"); if(ts) ts.addEventListener("click",function(){ endTour(); });
+  var ta=document.getElementById("tour-again"); if(ta) ta.addEventListener("click",function(){ startTour(); });
+  maybeStartTour();
 }
 
 </script>
+<div id="tour-overlay" hidden>
+<div id="tour-card" role="dialog" aria-label="Guided tour">
+<p id="tour-count"></p>
+<h3 id="tour-title"></h3>
+<p id="tour-text"></p>
+<div class="tour-buttons"><button type="button" id="tour-back">Back</button><button type="button" id="tour-next">Next</button><button type="button" id="tour-skip">Skip tour</button></div>
+</div>
+</div>
 </body>
 </html>
